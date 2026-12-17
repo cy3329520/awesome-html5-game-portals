@@ -1,0 +1,289 @@
+# Awesome HTML5 Game Portals
+
+A structured, source-checked directory of HTML5 game portals for developers shipping one web game to many places: size limits, SDK requirements, ads and revenue share, save systems, submission rules, and payout thresholds — every fact with a source link and a verified date.
+
+This is not a link dump. The dataset lives in [`data/portals.json`](data/portals.json) (schema: [`data/schema.json`](data/schema.json)), the table below is generated from it, and CI rejects unsourced numbers. Fields we could not verify from official or reputable sources are marked _unknown_ rather than guessed.
+
+## Comparison
+
+<!-- portals:start -->
+
+| Portal | Ads & revenue share | Size limit | SDK | Payout | Verified |
+|---|---|---|---|---|---|
+| [Playgama](https://developer.playgama.com/) | In-game ads + IAP (IAP needs prior approval) via Bridge. Monthly net revenue share per developer terms: 50% on playgama.com, 50% on Partner Network, tiered 70%/80%/90% on third-party platforms (first $1,000 / $1,000-3,000 / above $3,000), 75% on YouTube Playables | Archive of all files up to 300 MB, index.html at archive root, Latin-only file/folder names (third-party summary of official technical requirements) | Required: Playgama Bridge SDK (ads, saves, payments, leaderboards; ads/payments only via Bridge, no third-party ads or external analytics) | Withdraw from $100 via PayPal, Wise, crypto or bank transfer (official blog/FAQ summary); terms say payment within 60 business days after Playgama is paid in full, against developer invoice | 2026-12-17 |
+| [CrazyGames](https://docs.crazygames.com/) | Ads only via SDK: midgame, rewarded video, in-game banners; IAP only for selected games. No published revenue-share percentage: terms calculate monthly compensation from users reached, ad performance and advertiser interest, paid only for Full Launch games meeting SDK/no-other-ads/originality conditions | Initial download at most 50 MB (at most 20 MB to be eligible for mobile homepage); total at most 250 MB; at most 1,500 files; without SDK the total counts as initial download; relative paths | CrazyGames SDK (HTML5 v3): optional for Basic Launch (send gameplayStart if integrated), required for Full Launch (gameplayStart/Stop plus Data/User modules where applicable) | Monthly via Tipalti, minimum EUR 100, balance rolls over; wire/ACH/eCheck/PayPal depending on country | 2026-12-17 |
+| [Poki](https://developers.poki.com/guide/share) | Poki SDK ads only: commercialBreak() interstitials and rewardedBreak(); no IAP or other ad systems. Indicative share per developer guide (final terms in agreement): 50/50 when Poki brings the player, 100% to developer for direct traffic. Default web exclusivity; non-exclusive is a one-time license fee with no share | _unknown_ | Required: Poki SDK with correct events (gameplayStart on first player input, gameplayStop on interruption, no repeated consecutive events) for Web Fit testing and release | Wire transfer or PayPal, currency selectable, billing set in Poki for Developers after release; minimum threshold and schedule not published | 2026-12-17 |
+| [itch.io](https://itch.io/docs/creators/getting-started) | No ad model; sales/donations with Open Revenue Sharing: developer chooses 0%-100% to itch.io (10% default example) plus payment processing (typically $0.30 + 2.9%). Browser-playable HTML5 games can only take donations; paid access must be Downloadable | HTML5 ZIP extracted: at most 1,000 files, at most 500 MB total, at most 200 MB per file, path names at most 240 chars, UTF-8 case-sensitive; new accounts have an unpublished upload limit (can request increase) | None required: self-publish a ZIP (index.html entry for multi-file) or a single self-contained .html | Direct to you (own PayPal/Stripe, no itch.io threshold) or Collected by itch.io (PayPal/Payoneer, funds available 7 days after sale, $5.00 minimum, payout review at least 7 days typically 10-14, tax interview required first) | 2026-12-17 |
+| [Wavedash](https://wavedash.com/developers) | No ad share described; monetization is Paid Content ($0.99-$99.99) plus Donations with Wavedash taking 10% plus a $0.50 flat fee per transaction, plus a monthly Creator Fund pool split by share of qualified playtime (opt-in per game, no marketplace fee) | Developer Portal upload up to 1 GB uncompressed (build folder or zip); larger builds via CLI per third-party summary | One required call: Wavedash.init() after load (SDK auto-injected, nothing to install); multiplayer, achievements, leaderboards, cloud saves and Paid Content optional; native bindings for Godot/Unity/Defold, JavaScript API otherwise | Stripe Connect, paid on the 1st monthly, minimum available balance $20 (rolls over); sales funds available 48 hours after purchase; Creator Fund paid with the next monthly payout at the same $20 threshold | 2026-12-17 |
+| [GamePix](https://partners.gamepix.com/developers) | Interstitials via GamePix.ads.interstitial() (between levels, never during gameplay or on a timer) and rewarded via GamePix.ads.reward() (reward must be stated, skippable); developer receives 50% of net revenues; non-exclusive | _unknown_ | GamePix SDK (JavaScript v3; Unity/Godot/Construct/GDevelop/Cocos plugins); FAQ flow expects SDK integration and Testing Toolkit checks, but Submission Guidelines allow entirely SDK-free games; only GamePix and Xsolla SDKs permitted, no third-party ads/analytics | Automatic monthly via Tipalti, about 60 days after the revenue month ends; minimum payout EUR 100, rolls over; SEPA/wire/PayPal | 2026-12-17 |
+| [Y8](https://developer.y8.com/) | Y8 SDK ads (showAd types: start/pause/next/browse/reward); developers receive 50% of eligible advertising revenue from in-game ads; Y8 Managed Partnership (Y8 pays) or AdSense for Platforms (Google pays directly, eligible developers only) | _unknown_ | Y8 SDK requirements shown in Developer Portal must be completed (monetization requires Y8 SDK ads; incorrect integration can lose monetization eligibility); JavaScript/Unity/Construct 3/Haxe; cloud storage, leaderboards, achievements, accounts optional; no own/third-party ads or external links | Managed partnership: monthly, minimum $100 for PayPal / $500 for wire transfer, rolls over; valid invoice required, normally processed within 10 business days of accepting a complete invoice; individuals can be paid (18+ where legal). AdSense for Platforms is paid by Google under its terms | 2026-12-17 |
+| [GameDistribution](https://gamedistribution.com/dev-panel/) | Interstitials, banners, pre-roll/mid-roll/post-roll and rewarded video; guidelines say preroll and midroll are mandatory for revenue, display/rewarded optional; developer receives 33% of Net Revenue from in-game ads and/or purchases (terms updated 2025-06-19); non-exclusive, but the GameDistribution build must stay in sync with the latest version elsewhere | _unknown_ | Required GameDistribution SDK: implement before upload or the publishing request is denied; no third-party ads/IAP/data tracking or unapproved external links; game must be fully hosted by GameDistribution unless written consent | Official sources conflict: Developer Terms say payment within 60 days after reports, threshold at least EUR 100; official FAQ says invoice generated first week of next month and paid by end of the following month, threshold EUR 50 PayPal / EUR 100 bank transfer, rolls over. Confirm in your actual agreement | 2026-12-17 |
+| [Yandex Games](https://games.yandex.com/console) | Fullscreen, rewarded and sticky banner ads, only via the Yandex Games SDK (no third-party ads); license agreement pays the developer 50% of Yandex Revenue (excl. VAT where applicable) as license fee, revisable in special cases, monthly report governs; monetization requires ads or IAP enabled | Total size of all game files at most 100 MB uncompressed; index.html at archive root | Required Yandex Games SDK (requirement #1), initialized per docs with LoadingAPI.ready() etc. | Thresholds by contract currency: 3,000 RUB / $150 / EUR 100 / 500 AED; paid automatically within 20 business days of the following month to the account in the YAN Partner interface; license agreement describes wire transfer to bank details in Partner Interface | 2026-12-17 |
+| [YouTube Playables](https://developers.google.com/youtube/gaming/playables) | Only YouTube-provided ads: pre-roll handled automatically by YouTube, interstitial and rewarded via SDK (rewarded strictly opt-in); no off-platform ads/IAP or real-money-value rewards. Revenue sharing is in an initial phase with a select number of creators; no percentage published | Initial bundle must be under 30 MiB (should be under 15 MiB); total bundle by default under 250 MiB; every file under 30 MiB (should be under 512 KiB); at most 8,000 files; relative path references | YouTube Playables SDK (ytgame) loaded before game code, required for certification: firstFrameReady/gameReady, audio/pause, saves and ads APIs; standard web tech (WebGL/Canvas) | _unknown_ | 2026-12-17 |
+| [TapTap Mini Games (H5)](https://developer.taptap.cn/) | H5 supports rewarded video only (interstitial/banner/native unsupported for H5); platform takes 0%: developers receive 100% cash share, individuals and companies both eligible; rewarded ads must be player-initiated with reward on completion. H5 in-app purchases are not open (Unity only, requires game license) | Official statements conflict, confirm in the console at submission: review standards say package under 20 MB; creation guide says first package at most 60 MB+; Unity guide says first package under 60 MB compressed. Package is a zip produced by the TapTap packaging tool | H5 needs no SDK install: tap is a global object (e.g. tap.getCloudSaveManager()); TapTap login must be integrated; H5 ads are enabled in the developer console, no adUnitId in code | Developer center settlement: previous month ad revenue updated on the 28th monthly, minimum withdrawal 100 CNY, about 7 business days to arrive after applying; individuals have tax withheld per rules, companies invoice; payout account details must be completed first | 2026-12-17 |
+| [Lagged](https://lagged.dev/) | Interstitial ads required (natural breaks, SDK handles cooldown), rewarded recommended; 50% revenue share via your own Google AdSense account per a third-party guide quoting the Lagged developer homepage (Lagged describes itself as an official Google AdSense partner) | _unknown_ | Lagged SDK (JavaScript/Construct 3/Unity/GameMaker guides): include lagged.js and call LaggedAPI.init(devId, publisherId); interstitial/rewarded ads, achievements, high scores, user info APIs; no save API seen on the official SDK page | Paid by Google through your own AdSense account with AdSense reporting; Lagged publishes no own threshold (AdSense account rules apply; threshold figure not verified here) | 2026-12-17 |
+
+### Playgama
+
+- **Developer entry:** [https://developer.playgama.com/](https://developer.playgama.com/)
+- **Size limit:** Archive of all files up to 300 MB, index.html at archive root, Latin-only file/folder names (third-party summary of official technical requirements)
+- **SDK:** Required: Playgama Bridge SDK (ads, saves, payments, leaderboards; ads/payments only via Bridge, no third-party ads or external analytics)
+- **Ads & revenue share:** In-game ads + IAP (IAP needs prior approval) via Bridge. Monthly net revenue share per developer terms: 50% on playgama.com, 50% on Partner Network, tiered 70%/80%/90% on third-party platforms (first $1,000 / $1,000-3,000 / above $3,000), 75% on YouTube Playables
+- **Saves:** Only via Bridge storage module; direct localStorage/sessionStorage/IndexedDB/cookies or engine saves (e.g. Unity PlayerPrefs) are prohibited; Bridge picks storage incl. cloud saves where available
+- **Submission:** Register in developer portal, integrate Bridge, upload build, self-test with QA tool; review/moderation before listing and partner distribution; no external login/analytics/purchases
+- **Payout:** Withdraw from $100 via PayPal, Wise, crypto or bank transfer (official blog/FAQ summary); terms say payment within 60 business days after Playgama is paid in full, against developer invoice
+- **Best for:** _unknown_
+- **Notes:** Revenue tiers from official terms (updated 2026-12-09). Review timing reports conflict: official blog says 24h feedback, third parties report 3-5 business days moderation plus up to 2 weeks for partners.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl — https://developer.playgama.com/
+  - ads, sdk, submission — https://developer.playgama.com/terms
+  - saves — https://wiki.playgama.com/playgama/game-requirements/user-experience-requirements
+  - saves, sdk — https://wiki.playgama.com/playgama/bridge-sdk/api/storage
+  - size, sdk, payout, submission (third-party summary) — https://publishers.bitbite.games/guides/publish-on-playgama/
+  - ads, payout — https://playgama.com/blog/business-faqs/where-can-i-publish-my-html5-game/
+
+### CrazyGames
+
+- **Developer entry:** [https://docs.crazygames.com/](https://docs.crazygames.com/)
+- **Size limit:** Initial download at most 50 MB (at most 20 MB to be eligible for mobile homepage); total at most 250 MB; at most 1,500 files; without SDK the total counts as initial download; relative paths
+- **SDK:** CrazyGames SDK (HTML5 v3): optional for Basic Launch (send gameplayStart if integrated), required for Full Launch (gameplayStart/Stop plus Data/User modules where applicable)
+- **Ads & revenue share:** Ads only via SDK: midgame, rewarded video, in-game banners; IAP only for selected games. No published revenue-share percentage: terms calculate monthly compensation from users reached, ad performance and advertiser interest, paid only for Full Launch games meeting SDK/no-other-ads/originality conditions
+- **Saves:** SDK Data module for cross-device persistent data (localStorage-style API; third parties report a 1 MB cap); required for Full Launch where applicable
+- **Submission:** Complete payout onboarding first (payments can be held); QA team plays and reviews; Basic Launch (limited audience 7-21 days, no monetization), then full SDK + QA for Full Launch; description, instructions, covers and videos required
+- **Payout:** Monthly via Tipalti, minimum EUR 100, balance rolls over; wire/ACH/eCheck/PayPal depending on country
+- **Best for:** _unknown_
+- **Notes:** Do not cite game-jam 60%/70% figures as the standard share; the regular percentage is unpublished. Payout timing statements conflict (NET 60 vs 30 days after invoice).
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl, submission, sdk — https://docs.crazygames.com/
+  - submission, sdk — https://docs.crazygames.com/faq/
+  - sdk, saves, ads — https://docs.crazygames.com/sdk/intro/
+  - size, ads, payout, submission (third-party summary) — https://portalready.world/portals/crazygames/
+  - size, submission (third-party summary) — https://launchkoi.com/guides/web-game-publishing-checklist
+
+### Poki
+
+- **Developer entry:** [https://developers.poki.com/guide/share](https://developers.poki.com/guide/share)
+- **Size limit:** _unknown_
+- **SDK:** Required: Poki SDK with correct events (gameplayStart on first player input, gameplayStop on interruption, no repeated consecutive events) for Web Fit testing and release
+- **Ads & revenue share:** Poki SDK ads only: commercialBreak() interstitials and rewardedBreak(); no IAP or other ad systems. Indicative share per developer guide (final terms in agreement): 50/50 when Poki brings the player, 100% to developer for direct traffic. Default web exclusivity; non-exclusive is a one-time license fee with no share
+- **Saves:** localStorage wrapped in try/catch for private mode; no official cloud-save API found in requirements
+- **Submission:** Curated, not open upload: submit team info, game description, engine, playable browser build without login (or gameplay video), 3 real gameplay screenshots (PNG/JPEG/WebP, each at most 5 MiB); if selected, sign agreement, integrate SDK, pass QA/Web Fit, soft then global release; desktop/mobile/tablet, 16:9 scaling, no external requests by default, playable with ad blocker
+- **Payout:** Wire transfer or PayPal, currency selectable, billing set in Poki for Developers after release; minimum threshold and schedule not published
+- **Best for:** _unknown_
+- **Notes:** No hard size cap in official requirements; third-party guidance mentions roughly 5 MB initial / 8 MB total as guidance, not a limit, so sizeLimit is null. Exclusivity term reports conflict (5 vs 7 years).
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl, submission — https://developers.poki.com/guide/share
+  - sdk, ads, saves, submission — https://developers.poki.com/guide/requirements-quality
+  - payout — https://developers.poki.com/guide/payouts-billing
+  - ads, submission (third-party summary) — https://tyrbo.ai/blog/how-to-publish-a-web-game-on-poki
+  - size guidance, saves (third-party summary) — https://freeplays.site/guides/portals
+
+### itch.io
+
+- **Developer entry:** [https://itch.io/docs/creators/getting-started](https://itch.io/docs/creators/getting-started)
+- **Size limit:** HTML5 ZIP extracted: at most 1,000 files, at most 500 MB total, at most 200 MB per file, path names at most 240 chars, UTF-8 case-sensitive; new accounts have an unpublished upload limit (can request increase)
+- **SDK:** None required: self-publish a ZIP (index.html entry for multi-file) or a single self-contained .html
+- **Ads & revenue share:** No ad model; sales/donations with Open Revenue Sharing: developer chooses 0%-100% to itch.io (10% default example) plus payment processing (typically $0.30 + 2.9%). Browser-playable HTML5 games can only take donations; paid access must be Downloadable
+- **Saves:** _unknown_
+- **Submission:** Self-service, no pre-publication review: free account, project page (cover 315:250 ratio, 3-5 screenshots suggested), upload build, set Public; a project needs at least one upload to be purchasable
+- **Payout:** Direct to you (own PayPal/Stripe, no itch.io threshold) or Collected by itch.io (PayPal/Payoneer, funds available 7 days after sale, $5.00 minimum, payout review at least 7 days typically 10-14, tax interview required first)
+- **Best for:** _unknown_
+- **Notes:** Save storage is not prescribed by official docs, so saves is null; games typically use localStorage/IndexedDB under the itch.io iframe origin.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl, submission, size — https://itch.io/docs/creators/getting-started
+  - size, ads, sdk — https://github.com/itchio/itch.io/blob/HEAD/docs/creators/html5.md
+  - ads, payout — https://github.com/itchio/itch.io/blob/HEAD/docs/creators/payments.md
+  - payout, size (third-party summary) — https://portalready.world/portals/itch-io/
+
+### Wavedash
+
+- **Developer entry:** [https://wavedash.com/developers](https://wavedash.com/developers)
+- **Size limit:** Developer Portal upload up to 1 GB uncompressed (build folder or zip); larger builds via CLI per third-party summary
+- **SDK:** One required call: Wavedash.init() after load (SDK auto-injected, nothing to install); multiplayer, achievements, leaderboards, cloud saves and Paid Content optional; native bindings for Godot/Unity/Defold, JavaScript API otherwise
+- **Ads & revenue share:** No ad share described; monetization is Paid Content ($0.99-$99.99) plus Donations with Wavedash taking 10% plus a $0.50 flat fee per transaction, plus a monthly Creator Fund pool split by share of qualified playtime (opt-in per game, no marketplace fee)
+- **Saves:** Cloud saves via Remote Storage API (uploadRemoteFile/downloadRemoteFile), per-player files synced across devices
+- **Submission:** Free developer account; static browser build with index.html; upload and Publish (no review wait described in Quickstart); part of every game must stay free, paywall must not trigger at load or before meaningful free play; content guidelines apply
+- **Payout:** Stripe Connect, paid on the 1st monthly, minimum available balance $20 (rolls over); sales funds available 48 hours after purchase; Creator Fund paid with the next monthly payout at the same $20 threshold
+- **Best for:** _unknown_
+- **Notes:** Not an ad portal: paid content plus playtime-based Creator Fund. Stripe availability by country decides whether you can actually collect.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl, ads (Creator Fund), saves overview — https://wavedash.com/developers
+  - size, sdk, submission — https://docs.wavedash.com/getting-started/quickstart
+  - ads, payout, submission free portion — https://docs.wavedash.com/publishing/monetization
+  - ads (Creator Fund), payout — https://docs.wavedash.com/publishing/creator-fund
+  - saves — https://docs.wavedash.com/sdk/cloud-saves
+
+### GamePix
+
+- **Developer entry:** [https://partners.gamepix.com/developers](https://partners.gamepix.com/developers)
+- **Size limit:** _unknown_
+- **SDK:** GamePix SDK (JavaScript v3; Unity/Godot/Construct/GDevelop/Cocos plugins); FAQ flow expects SDK integration and Testing Toolkit checks, but Submission Guidelines allow entirely SDK-free games; only GamePix and Xsolla SDKs permitted, no third-party ads/analytics
+- **Ads & revenue share:** Interstitials via GamePix.ads.interstitial() (between levels, never during gameplay or on a timer) and rewarded via GamePix.ads.reward() (reward must be stated, skippable); developer receives 50% of net revenues; non-exclusive
+- **Saves:** Browser localStorage for light progress, auto-synced by the SDK and restored next session (SDK must load before game scripts); complex structured data needs your own backend per official docs
+- **Submission:** Register as developer, create entry (title/description/category/icon/cover), integrate SDK, test in Testing Toolkit, upload build for review; reviews take up to two weeks; complete games only, no drafts/demos; test iframe at least 640x480, loading screen required, no external links, relative asset paths, both orientations playable
+- **Payout:** Automatic monthly via Tipalti, about 60 days after the revenue month ends; minimum payout EUR 100, rolls over; SEPA/wire/PayPal
+- **Best for:** _unknown_
+- **Notes:** No official size cap found, so sizeLimit is null.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl, ads 50% — https://partners.gamepix.com/developers
+  - sdk, ads, submission, payout — https://partners.gamepix.com/faq
+  - sdk, ads rules, submission — https://partners.gamepix.com/guidelines/submission
+  - sdk, ads API, saves — https://partners.gamepix.com/sdk/doc/javascript
+
+### Y8
+
+- **Developer entry:** [https://developer.y8.com/](https://developer.y8.com/)
+- **Size limit:** _unknown_
+- **SDK:** Y8 SDK requirements shown in Developer Portal must be completed (monetization requires Y8 SDK ads; incorrect integration can lose monetization eligibility); JavaScript/Unity/Construct 3/Haxe; cloud storage, leaderboards, achievements, accounts optional; no own/third-party ads or external links
+- **Ads & revenue share:** Y8 SDK ads (showAd types: start/pause/next/browse/reward); developers receive 50% of eligible advertising revenue from in-game ads; Y8 Managed Partnership (Y8 pays) or AdSense for Platforms (Google pays directly, eligible developers only)
+- **Saves:** Y8 SDK Cloud Storage (y8Sdk.saveData/loadData) with player login; single value at most 30 KB; cross-device progress sync
+- **Submission:** Create a studio (no registered company needed) and link games; HTML5/WebGL/Unity WebGL browser formats, desktop-only allowed, may already be published elsewhere; every game and every update build is reviewed; resubmission cooldowns escalate (none, 6h, 12h, 24h, 2 days, then 5 days; studios over 10M plays exempt)
+- **Payout:** Managed partnership: monthly, minimum $100 for PayPal / $500 for wire transfer, rolls over; valid invoice required, normally processed within 10 business days of accepting a complete invoice; individuals can be paid (18+ where legal). AdSense for Platforms is paid by Google under its terms
+- **Best for:** _unknown_
+- **Notes:** No official size cap found, so sizeLimit is null. Every update is re-reviewed, unlike most portals.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl, sdk, ads, submission, payout — https://developer.y8.com/
+  - sdk, ads showAd types, saves overview — https://docs.y8.com/sdk/intro/
+  - saves — https://docs.y8.com/sdk/cloud-storage/
+
+### GameDistribution
+
+- **Developer entry:** [https://gamedistribution.com/dev-panel/](https://gamedistribution.com/dev-panel/)
+- **Size limit:** _unknown_
+- **SDK:** Required GameDistribution SDK: implement before upload or the publishing request is denied; no third-party ads/IAP/data tracking or unapproved external links; game must be fully hosted by GameDistribution unless written consent
+- **Ads & revenue share:** Interstitials, banners, pre-roll/mid-roll/post-roll and rewarded video; guidelines say preroll and midroll are mandatory for revenue, display/rewarded optional; developer receives 33% of Net Revenue from in-game ads and/or purchases (terms updated 2025-06-19); non-exclusive, but the GameDistribution build must stay in sync with the latest version elsewhere
+- **Saves:** _unknown_
+- **Submission:** Register, complete the Game Submissions Checklist, Request Activation for review; correct SDK integration and Developer Guidelines compliance (quality, audio, visuals, tutorial, copyright, AI deepfake labeling, at least English localization)
+- **Payout:** Official sources conflict: Developer Terms say payment within 60 days after reports, threshold at least EUR 100; official FAQ says invoice generated first week of next month and paid by end of the following month, threshold EUR 50 PayPal / EUR 100 bank transfer, rolls over. Confirm in your actual agreement
+- **Best for:** _unknown_
+- **Notes:** Lowest published share in this dataset (33%) and payout terms conflict between Terms and FAQ. No official size cap or save method found.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl — https://gamedistribution.com/dev-panel/
+  - sdk, ads, payout terms, submission version sync — https://static.gamedistribution.com/terms/developer.html
+  - ads preroll/midroll, submission — https://static.gamedistribution.com/developer/developers-guidelines.html
+  - submission — https://gamedistribution.com/developers/faq/getting-started/submitting-your-game/
+  - payout FAQ — https://gamedistribution.com/developers/faq/general-questions/when-will-i-get-paid/
+
+### Yandex Games
+
+- **Developer entry:** [https://games.yandex.com/console](https://games.yandex.com/console)
+- **Size limit:** Total size of all game files at most 100 MB uncompressed; index.html at archive root
+- **SDK:** Required Yandex Games SDK (requirement #1), initialized per docs with LoadingAPI.ready() etc.
+- **Ads & revenue share:** Fullscreen, rewarded and sticky banner ads, only via the Yandex Games SDK (no third-party ads); license agreement pays the developer 50% of Yandex Revenue (excl. VAT where applicable) as license fee, revisable in special cases, monthly report governs; monetization requires ads or IAP enabled
+- **Saves:** Optional cloud saves via SDK on Yandex servers (enable the cloud save option in the draft, recommended, cross-device); external server allowed; simple games without IAP may use localStorage/IndexedDB; games with IAP must use cloud saves; save immediately after player actions or via a save button
+- **Submission:** Developer console review, moderation usually 3-5 business days; SDK installed, monetization on, automatic language detection, complete game (not a test build), main content over 10 minutes or a replay reason, long-term rating at most 30 gets delisted; unified licensing model covers ads+IAP in one console contract; availability varies by country and entity type
+- **Payout:** Thresholds by contract currency: 3,000 RUB / $150 / EUR 100 / 500 AED; paid automatically within 20 business days of the following month to the account in the YAN Partner interface; license agreement describes wire transfer to bank details in Partner Interface
+- **Best for:** _unknown_
+- **Notes:** Most complete published terms here, but cooperation form and payout depend heavily on country and legal entity; individual availability must be tested at contracting.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl, submission — https://games.yandex.com/console
+  - size, sdk, submission, ads SDK-only — https://yandex.com/dev/games/doc/en/concepts/requirements.html
+  - ads formats and unified licensing, submission — https://yandex.com/dev/games/doc/en/services/about-monetization
+  - ads 50% license fee, payout wire — https://yandex.com/legal/licensegames/24122024/
+  - payout thresholds, ads definitions — https://yandex.com/dev/games/doc/en/console/adv-monetization
+  - saves — https://yandex.com/dev/games/doc/en/requirements/1/9
+
+### YouTube Playables
+
+- **Developer entry:** [https://developers.google.com/youtube/gaming/playables](https://developers.google.com/youtube/gaming/playables)
+- **Size limit:** Initial bundle must be under 30 MiB (should be under 15 MiB); total bundle by default under 250 MiB; every file under 30 MiB (should be under 512 KiB); at most 8,000 files; relative path references
+- **SDK:** YouTube Playables SDK (ytgame) loaded before game code, required for certification: firstFrameReady/gameReady, audio/pause, saves and ads APIs; standard web tech (WebGL/Canvas)
+- **Ads & revenue share:** Only YouTube-provided ads: pre-roll handled automatically by YouTube, interstitial and rewarded via SDK (rewarded strictly opt-in); no off-platform ads/IAP or real-money-value rewards. Revenue sharing is in an initial phase with a select number of creators; no percentage published
+- **Saves:** Cloud saves via SDK loadData()/saveData(); saved game under 3 MiB (should be under 500 KiB)
+- **Submission:** Early access: apply via Playables interest form; Developer Portal is invite-only (Private Preview). Flow: Details (ZIP, metadata, thumbnails, ad settings), Test, Age rating (IARC required), Review and publish; certification review covers technical, Trust and Safety, privacy and channel history
+- **Payout:** _unknown_
+- **Best for:** _unknown_
+- **Notes:** Specs are public and strict, but entry is invite-only and revenue share is an unpublished pilot, so payout is null.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl, submission early access — https://developers.google.com/youtube/gaming/playables
+  - size, saves size — https://developers.google.com/youtube/gaming/playables/certification/requirements_stability
+  - sdk, saves API, ads API — https://developers.google.com/youtube/gaming/playables/reference/sdk
+  - ads pre-roll/interstitial/rewarded, revenue pilot — https://developers.google.com/youtube/gaming/playables/reference/monetization
+  - ads no off-platform — https://developers.google.com/youtube/gaming/playables/certification/requirements_monetization
+  - submission flow — https://developers.google.com/youtube/gaming/playables/developer_portal
+  - submission certification — https://developers.google.com/youtube/gaming/playables/certification/requirements
+
+### TapTap Mini Games (H5)
+
+- **Developer entry:** [https://developer.taptap.cn/](https://developer.taptap.cn/)
+- **Size limit:** Official statements conflict, confirm in the console at submission: review standards say package under 20 MB; creation guide says first package at most 60 MB+; Unity guide says first package under 60 MB compressed. Package is a zip produced by the TapTap packaging tool
+- **SDK:** H5 needs no SDK install: tap is a global object (e.g. tap.getCloudSaveManager()); TapTap login must be integrated; H5 ads are enabled in the developer console, no adUnitId in code
+- **Ads & revenue share:** H5 supports rewarded video only (interstitial/banner/native unsupported for H5); platform takes 0%: developers receive 100% cash share, individuals and companies both eligible; rewarded ads must be player-initiated with reward on completion. H5 in-app purchases are not open (Unity only, requires game license)
+- **Saves:** TapTap cloud saves: write to local file system (tapfile://) then sync to cloud, cross-device; single save at most 10 MB, at most 1 upload per minute, cover image at most 512 KB
+- **Submission:** Register and verify as developer, create mini game in developer center; pre-filing (mini-game filing + ICP approval) required before formal launch, about 20 business days total; no in-app purchases without a game license; upload package and qualifications for review, about 1-3 days when compliant
+- **Payout:** Developer center settlement: previous month ad revenue updated on the 28th monthly, minimum withdrawal 100 CNY, about 7 business days to arrive after applying; individuals have tax withheld per rules, companies invoice; payout account details must be completed first
+- **Best for:** _unknown_
+- **Notes:** 0% platform cut and 100 CNY threshold suit individuals, but H5 is rewarded-only with no IAP, size statements conflict (20 MB vs 60 MB), and pre-filing takes about 20 business days.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl — https://developer.taptap.cn/
+  - sdk H5, ads zero cut, saves overview — https://developer.taptap.cn/minigameapidoc/quick-start/guide/minigames-intro/
+  - ads rewarded-only and 100%, payout, sdk — https://developer.taptap.cn/minigameapidoc/quick-start/monetization/IAA-game/
+  - size 20MB, submission login and IAP license — https://developer.taptap.cn/minigameapidoc/tap-operation/operation-standards/review-standards/
+  - size 60MB, submission — https://developer.taptap.cn/minigameapidoc/quick-start/guide/creation-improvement/
+  - size 60MB compressed — https://developer.taptap.cn/minigameapidoc/dev/engine/unity-adaptation/guide/
+  - submission pre-filing — https://developer.taptap.cn/minigameapidoc/quick-start/guide/pre-filing/
+  - saves, sdk global tap — https://developer.taptap.cn/minigameapidoc/dev/tutorial/open-capabilities/cloud-save-tutorial/
+
+### Lagged
+
+- **Developer entry:** [https://lagged.dev/](https://lagged.dev/)
+- **Size limit:** _unknown_
+- **SDK:** Lagged SDK (JavaScript/Construct 3/Unity/GameMaker guides): include lagged.js and call LaggedAPI.init(devId, publisherId); interstitial/rewarded ads, achievements, high scores, user info APIs; no save API seen on the official SDK page
+- **Ads & revenue share:** Interstitial ads required (natural breaks, SDK handles cooldown), rewarded recommended; 50% revenue share via your own Google AdSense account per a third-party guide quoting the Lagged developer homepage (Lagged describes itself as an official Google AdSense partner)
+- **Saves:** _unknown_
+- **Submission:** Invite-only per third-party guide quoting official pages: registration needs an invite code, apply by email with portfolio/game links (original, high quality), then create account at lagged.dev and upload; content must be child friendly, non-infringing, and follow Google AdSense publisher policies; review time unpublished
+- **Payout:** Paid by Google through your own AdSense account with AdSense reporting; Lagged publishes no own threshold (AdSense account rules apply; threshold figure not verified here)
+- **Best for:** _unknown_
+- **Notes:** Chosen over MSN Games, which has no public self-serve developer portal and no reliable current terms. Lagged size limit and saves are unpublished (null); 50%/invite details come from a secondary guide quoting official pages, re-check lagged.dev before registering.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - developerUrl, sdk overview — https://lagged.dev/
+  - sdk, ads interstitial required — https://lagged.dev/sdk
+  - ads 50% AdSense, submission invite, payout (secondary guide, checked 2026-11-11) — https://publishers.bitbite.games/guides/publish-on-lagged/
+  - payout AdSense model (Google case story) — https://help.youtube.com/ads/publisher/stories/lagged
+
+<!-- portals:end -->
+
+## How to choose
+
+- **You want distribution with the least integration work:** Playgama's Bridge or GameDistribution's SDK distribute one build to many partner sites, but check the share (Playgama tiers up to 90% on third parties; GameDistribution publishes 33%) and who controls ads and saves.
+- **You want the biggest curated web audience:** Poki and CrazyGames are selective and QA-driven. Poki is invite/curated with default web exclusivity and a 50/50 indicative split; CrazyGames has a Basic Launch test phase and does not publish its percentage.
+- **You want to keep control and sell directly:** itch.io is self-service with developer-chosen revenue share (0–100% to itch.io) but no ad model and no built-in traffic guarantee. Wavedash is similar in spirit: paid content plus a playtime Creator Fund, paid via Stripe Connect.
+- **You want a published 50% ad share with open submission:** GamePix, Y8 and Yandex Games all publish 50%, with different review strictness (Y8 re-reviews every update; Yandex depends on country/entity) and payout thresholds (EUR 100 / $100 PayPal / $150).
+- **You are an individual in China:** TapTap Mini Games (H5) takes 0% and pays from 100 CNY, but H5 is rewarded-video only, has no IAP, and pre-filing takes about 20 business days.
+- **You can get invited:** YouTube Playables has strict bundle/save specs and unpublished pilot revenue sharing; Lagged pays 50% through your own AdSense account.
+
+Always re-check the official terms before signing: shares, thresholds and exclusivity in the final agreement govern, and several portals' public pages conflict with their own FAQs (noted per entry).
+
+## Dataset
+
+```bash
+npm run validate   # check data/portals.json against the rules
+npm run render     # regenerate the table above from the data
+npm test
+```
+
+Tools can depend on `data/portals.json` directly: each portal has a stable `id`, nullable factual fields (`null` = unknown, never a guess), `verifiedDate`, and `sources` naming which fields each URL supports.
+
+## Contributing
+
+Corrections and new portals are welcome — with evidence. See [CONTRIBUTING.md](CONTRIBUTING.md): every factual field needs a source URL, unknown beats guessed, and `verifiedDate` must reflect when you actually checked.
+
+## Data update log
+
+- 2026-12-17 — Initial dataset: 12 portals verified against official developer docs and reputable secondary sources; unknown fields marked null (see per-portal notes).
+
+## License
+
+MIT for code and documentation; the factual dataset may be reused with attribution. See [LICENSE](LICENSE).

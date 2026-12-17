@@ -1,0 +1,24 @@
+name: Data correction
+description: A portal fact is wrong or outdated
+labels: [data]
+body:
+  - type: input
+    id: portal
+    attributes: { label: Portal, placeholder: e.g. CrazyGames }
+    validations: { required: true }
+  - type: input
+    id: field
+    attributes: { label: Field, placeholder: e.g. adsAndRevenueShare }
+    validations: { required: true }
+  - type: textarea
+    id: correction
+    attributes: { label: Current value vs correct value }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Source URL (official preferred) }
+    validations: { required: true }
+  - type: input
+    id: checked
+    attributes: { label: Date you checked (YYYY-MM-DD) }
+    validations: { required: true }
