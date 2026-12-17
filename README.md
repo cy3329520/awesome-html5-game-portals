@@ -22,6 +22,8 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [YouTube Playables](https://developers.google.com/youtube/gaming/playables) | Only YouTube-provided ads: pre-roll handled automatically by YouTube, interstitial and rewarded via SDK (rewarded strictly opt-in); no off-platform ads/IAP or real-money-value rewards. Revenue sharing is in an initial phase with a select number of creators; no percentage published | Initial bundle must be under 30 MiB (should be under 15 MiB); total bundle by default under 250 MiB; every file under 30 MiB (should be under 512 KiB); at most 8,000 files; relative path references | YouTube Playables SDK (ytgame) loaded before game code, required for certification: firstFrameReady/gameReady, audio/pause, saves and ads APIs; standard web tech (WebGL/Canvas) | _unknown_ | 2026-12-17 |
 | [TapTap Mini Games (H5)](https://developer.taptap.cn/) | H5 supports rewarded video only (interstitial/banner/native unsupported for H5); platform takes 0%: developers receive 100% cash share, individuals and companies both eligible; rewarded ads must be player-initiated with reward on completion. H5 in-app purchases are not open (Unity only, requires game license) | Official statements conflict, confirm in the console at submission: review standards say package under 20 MB; creation guide says first package at most 60 MB+; Unity guide says first package under 60 MB compressed. Package is a zip produced by the TapTap packaging tool | H5 needs no SDK install: tap is a global object (e.g. tap.getCloudSaveManager()); TapTap login must be integrated; H5 ads are enabled in the developer console, no adUnitId in code | Developer center settlement: previous month ad revenue updated on the 28th monthly, minimum withdrawal 100 CNY, about 7 business days to arrive after applying; individuals have tax withheld per rules, companies invoice; payout account details must be completed first | 2026-12-17 |
 | [Lagged](https://lagged.dev/) | Interstitial ads required (natural breaks, SDK handles cooldown), rewarded recommended; 50% revenue share via your own Google AdSense account per a third-party guide quoting the Lagged developer homepage (Lagged describes itself as an official Google AdSense partner) | _unknown_ | Lagged SDK (JavaScript/Construct 3/Unity/GameMaker guides): include lagged.js and call LaggedAPI.init(devId, publisherId); interstitial/rewarded ads, achievements, high scores, user info APIs; no save API seen on the official SDK page | Paid by Google through your own AdSense account with AdSense reporting; Lagged publishes no own threshold (AdSense account rules apply; threshold figure not verified here) | 2026-12-17 |
+| [Kongregate](https://blog.kongregate.com/hc/en-us/articles/44780064060429-List-of-Revenue-Share-Programs) | 2026 Welcome Back Revenue Share Program: 70% of net revenue, applicable from 2026-04-26 until further notice, all newly approved games enrolled automatically (official developer support page, updated 2026-04-01) | HTML5/WebGL; ZIP up to 1 GB (secondary guide, not confirmed on official pages) | _unknown_ | _unknown_ | 2026-12-17 |
+| [GameMonetize](https://gamemonetize.co/publishers) | Distribution network: website publishers earn 45% revenue share (official publishers page); developer share reported as 45%, or 45+45=90% when the developer is also the publisher on their own site (secondary comparison, verify in dashboard terms) | _unknown_ | SDK integration required for ads/revenue tracking (secondary comparison) | Net 30, paid within 25 days of the previous month via PayPal or bank transfer (official publishers page); reported minimum USD 30 (secondary) | 2026-12-17 |
 
 ### Playgama
 
@@ -252,6 +254,39 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
   - sdk, ads interstitial required — https://lagged.dev/sdk
   - ads 50% AdSense, submission invite, payout (secondary guide, checked 2026-11-11) — https://publishers.bitbite.games/guides/publish-on-lagged/
   - payout AdSense model (Google case story) — https://help.youtube.com/ads/publisher/stories/lagged
+
+### Kongregate
+
+- **Developer entry:** [https://blog.kongregate.com/hc/en-us/articles/44780064060429-List-of-Revenue-Share-Programs](https://blog.kongregate.com/hc/en-us/articles/44780064060429-List-of-Revenue-Share-Programs)
+- **Size limit:** HTML5/WebGL; ZIP up to 1 GB (secondary guide, not confirmed on official pages)
+- **SDK:** _unknown_
+- **Ads & revenue share:** 2026 Welcome Back Revenue Share Program: 70% of net revenue, applicable from 2026-04-26 until further notice, all newly approved games enrolled automatically (official developer support page, updated 2026-04-01)
+- **Saves:** _unknown_
+- **Submission:** Submit through the Developer Portal; games approved under the 2026 program are enrolled in the 70% revenue share automatically, no opt-in (official page)
+- **Payout:** _unknown_
+- **Best for:** _unknown_
+- **Notes:** Kongregate reopened submissions with a new Developer Portal in April 2026. A secondary guide reports the Reward Video/Interstitial Ad API paused from 2026-12-14 into 2027; not confirmed on official pages, verify before integrating ads. Payout threshold reports conflict, so payout is null.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - adsAndRevenueShare, submission — https://blog.kongregate.com/hc/en-us/articles/44780064060429-List-of-Revenue-Share-Programs
+  - adsAndRevenueShare, payout (official earnings FAQ) — https://blog.kongregate.com/hc/en-us/articles/44211447002509-EARNINGS-How-much-do-developers-earn-in-royalties
+  - sizeLimit, ad API pause report (third-party guide) — https://publishers.bitbite.games/guides/publish-on-kongregate/
+
+### GameMonetize
+
+- **Developer entry:** [https://gamemonetize.co/publishers](https://gamemonetize.co/publishers)
+- **Size limit:** _unknown_
+- **SDK:** SDK integration required for ads/revenue tracking (secondary comparison)
+- **Ads & revenue share:** Distribution network: website publishers earn 45% revenue share (official publishers page); developer share reported as 45%, or 45+45=90% when the developer is also the publisher on their own site (secondary comparison, verify in dashboard terms)
+- **Saves:** _unknown_
+- **Submission:** Register as developer/publisher, integrate the SDK, submit for manual review (secondary comparison)
+- **Payout:** Net 30, paid within 25 days of the previous month via PayPal or bank transfer (official publishers page); reported minimum USD 30 (secondary)
+- **Best for:** _unknown_
+- **Notes:** Both gamemonetize.com and gamemonetize.co exist; which is the current developer entry is unknown — the .co publishers page was verified live 2026-12-17. A secondary source reports AI-generated games no longer accepted from late 2026; unconfirmed, check submission rules before applying.
+- **Verified:** 2026-12-17
+- **Sources:**
+  - adsAndRevenueShare (publisher 45%), payout — https://gamemonetize.co/publishers
+  - developer share, sdk, submission, minimum payout (third-party comparison) — https://moonetix.com/academy/monetization/monetize-html5-web-game
 
 <!-- portals:end -->
 
