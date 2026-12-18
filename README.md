@@ -24,6 +24,7 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [Lagged](https://lagged.dev/) | Interstitial ads required (natural breaks, SDK handles cooldown), rewarded recommended; 50% revenue share via your own Google AdSense account per a third-party guide quoting the Lagged developer homepage (Lagged describes itself as an official Google AdSense partner) | _unknown_ | Lagged SDK (JavaScript/Construct 3/Unity/GameMaker guides): include lagged.js and call LaggedAPI.init(devId, publisherId); interstitial/rewarded ads, achievements, high scores, user info APIs; no save API seen on the official SDK page | Paid by Google through your own AdSense account with AdSense reporting; Lagged publishes no own threshold (AdSense account rules apply; threshold figure not verified here) | 2026-12-17 |
 | [Kongregate](https://blog.kongregate.com/hc/en-us/articles/44780064060429-List-of-Revenue-Share-Programs) | 2026 Welcome Back Revenue Share Program: 70% of net revenue, applicable from 2026-04-26 until further notice, all newly approved games enrolled automatically (official developer support page, updated 2026-04-01) | HTML5/WebGL; ZIP up to 1 GB (secondary guide, not confirmed on official pages) | _unknown_ | _unknown_ | 2026-12-17 |
 | [GameMonetize](https://gamemonetize.co/publishers) | Distribution network: website publishers earn 45% revenue share (official publishers page); developer share reported as 45%, or 45+45=90% when the developer is also the publisher on their own site (secondary comparison, verify in dashboard terms) | _unknown_ | SDK integration required for ads/revenue tracking (secondary comparison) | Net 30, paid within 25 days of the previous month via PayPal or bank transfer (official publishers page); reported minimum USD 30 (secondary) | 2026-12-17 |
+| [Yes2Games](https://developer.yes2games.com/developer-agreement) | Distribution network (Poki, YouTube Playables, CrazyGames, Yandex Games, GameDistribution and partners): standard 70% of net revenue to developer; games submitted before 2026-12-31 get 100% of net revenue up to a cumulative USD 5,000 cap per developer, then 70%; revenue tiers raise share to 75%/80%/85% at USD 50K/250K/500K cumulative (official Developer Agreement v2026-09-25) | Target initial load <5MB, full load <30s (official agreement game requirements) | Yes2SDK required after approval: ads, IAP, saves, analytics, player auth (official agreement) | Monthly net-30, USD 100 minimum monthly net revenue threshold, bank transfer in USD (official agreement) | 2026-12-18 |
 
 ### Playgama
 
@@ -287,6 +288,21 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 - **Sources:**
   - adsAndRevenueShare (publisher 45%), payout — https://gamemonetize.co/publishers
   - developer share, sdk, submission, minimum payout (third-party comparison) — https://moonetix.com/academy/monetization/monetize-html5-web-game
+
+### Yes2Games
+
+- **Developer entry:** [https://developer.yes2games.com/developer-agreement](https://developer.yes2games.com/developer-agreement)
+- **Size limit:** Target initial load <5MB, full load <30s (official agreement game requirements)
+- **SDK:** Yes2SDK required after approval: ads, IAP, saves, analytics, player auth (official agreement)
+- **Ads & revenue share:** Distribution network (Poki, YouTube Playables, CrazyGames, Yandex Games, GameDistribution and partners): standard 70% of net revenue to developer; games submitted before 2026-12-31 get 100% of net revenue up to a cumulative USD 5,000 cap per developer, then 70%; revenue tiers raise share to 75%/80%/85% at USD 50K/250K/500K cumulative (official Developer Agreement v2026-09-25)
+- **Saves:** Via Yes2SDK game-save methods (official agreement)
+- **Submission:** Create developer account at dashboard.yes2games.com, upload HTML5 build (also Unity WebGL/Defold), test in QA Inspector, request review choosing target platforms; preview account limits until verified; rejection resubmission after 6 months or material changes
+- **Payout:** Monthly net-30, USD 100 minimum monthly net revenue threshold, bank transfer in USD (official agreement)
+- **Best for:** _unknown_
+- **Notes:** Not a single portal but a distributor: non-exclusive worldwide licence, but minimum lock-in 12 months (6 months in one tier — check Section 7 for which applies); early termination forfeits unpaid revenue accrued during lock-in. Porting costs (if using their porting service) are recouped before revenue share. Singapore law/jurisdiction.
+- **Verified:** 2026-12-18
+- **Sources:**
+  - adsAndRevenueShare, sizeLimit, sdk, saves, submission, payout, notes lock-in (official Developer Agreement v2026-09-25) — https://developer.yes2games.com/developer-agreement
 
 <!-- portals:end -->
 
