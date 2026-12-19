@@ -25,6 +25,8 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [Kongregate](https://blog.kongregate.com/hc/en-us/articles/44780064060429-List-of-Revenue-Share-Programs) | 2026 Welcome Back Revenue Share Program: 70% of net revenue, applicable from 2026-04-26 until further notice, all newly approved games enrolled automatically (official developer support page, updated 2026-04-01) | HTML5/WebGL; ZIP up to 1 GB (secondary guide, not confirmed on official pages) | _unknown_ | _unknown_ | 2026-12-17 |
 | [GameMonetize](https://gamemonetize.co/publishers) | Distribution network: website publishers earn 45% revenue share (official publishers page); developer share reported as 45%, or 45+45=90% when the developer is also the publisher on their own site (secondary comparison, verify in dashboard terms) | _unknown_ | SDK integration required for ads/revenue tracking (secondary comparison) | Net 30, paid within 25 days of the previous month via PayPal or bank transfer (official publishers page); reported minimum USD 30 (secondary) | 2026-12-17 |
 | [Yes2Games](https://developer.yes2games.com/developer-agreement) | Distribution network (Poki, YouTube Playables, CrazyGames, Yandex Games, GameDistribution and partners): standard 70% of net revenue to developer; games submitted before 2026-12-31 get 100% of net revenue up to a cumulative USD 5,000 cap per developer, then 70%; revenue tiers raise share to 75%/80%/85% at USD 50K/250K/500K cumulative (official Developer Agreement v2026-09-25) | Target initial load <5MB, full load <30s (official agreement game requirements) | Yes2SDK required after approval: ads, IAP, saves, analytics, player auth (official agreement) | Monthly net-30, USD 100 minimum monthly net revenue threshold, bank transfer in USD (official agreement) | 2026-12-18 |
+| [PlayKovo](https://developer.playkovo.com/submission-rules) | 70% of ad revenue on PlayKovo's own site, 60% on partner sites (launched 2026-12-01); valid traffic only, rates may change; third-party ads you bring are not counted | _unknown_ | PlayKovo SDK (window.PlayKovoSDK global): ads and cloud save/storage | Monthly, USD 100 minimum, balance rolls over; finalized by the 10th of the following month, paid by month end (official submission rules) | 2026-12-19 |
+| [Bounty Board Arcade](https://www.bountyboard.gg/arcade/submit) | Eligible studios receive 90% of finalized attributed ad revenue (rewarded ads via Arcade SDK; build must be platform-hosted) | Single file <=64 MB, total <=250 MB, <=160 files, index.html at root; or link a self-hosted URL | Optional Arcade SDK: leaderboards, cloud saves, multiplayer, rewarded ads | Monthly via Stripe, USD 50 minimum | 2026-12-19 |
 
 ### Playgama
 
@@ -303,6 +305,37 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 - **Verified:** 2026-12-18
 - **Sources:**
   - adsAndRevenueShare, sizeLimit, sdk, saves, submission, payout, notes lock-in (official Developer Agreement v2026-09-25) — https://developer.yes2games.com/developer-agreement
+
+### PlayKovo
+
+- **Developer entry:** [https://developer.playkovo.com/submission-rules](https://developer.playkovo.com/submission-rules)
+- **Size limit:** _unknown_
+- **SDK:** PlayKovo SDK (window.PlayKovoSDK global): ads and cloud save/storage
+- **Ads & revenue share:** 70% of ad revenue on PlayKovo's own site, 60% on partner sites (launched 2026-12-01); valid traffic only, rates may change; third-party ads you bring are not counted
+- **Saves:** Via SDK cloudSave/storage
+- **Submission:** HTML5 ZIP (index.html at root or one folder deep) or embeddable HTTPS URL; automated scan plus manual review; non-exclusive, developer keeps ownership
+- **Payout:** Monthly, USD 100 minimum, balance rolls over; finalized by the 10th of the following month, paid by month end (official submission rules)
+- **Best for:** _unknown_
+- **Notes:** Early-stage portal; no dedicated publisher agreement published yet, submission rules + Terms govern.
+- **Verified:** 2026-12-19
+- **Sources:**
+  - adsAndRevenueShare, payout, submission — https://developer.playkovo.com/submission-rules
+  - sdk, saves, ads — https://developer.playkovo.com/sdk/faq
+
+### Bounty Board Arcade
+
+- **Developer entry:** [https://www.bountyboard.gg/arcade/submit](https://www.bountyboard.gg/arcade/submit)
+- **Size limit:** Single file <=64 MB, total <=250 MB, <=160 files, index.html at root; or link a self-hosted URL
+- **SDK:** Optional Arcade SDK: leaderboards, cloud saves, multiplayer, rewarded ads
+- **Ads & revenue share:** Eligible studios receive 90% of finalized attributed ad revenue (rewarded ads via Arcade SDK; build must be platform-hosted)
+- **Saves:** Via SDK cloud save
+- **Submission:** Free studio account; submit URL or zip plus 16:9 cover, controls and 100+ character description; manual review, claimed mostly within 2 business days
+- **Payout:** Monthly via Stripe, USD 50 minimum
+- **Best for:** _unknown_
+- **Notes:** Also a creator-marketing marketplace; publishing does not require running a campaign. Traffic scale unknown.
+- **Verified:** 2026-12-19
+- **Sources:**
+  - adsAndRevenueShare, payout, sdk, saves, sizeLimit, submission — https://www.bountyboard.gg/arcade/submit
 
 <!-- portals:end -->
 
