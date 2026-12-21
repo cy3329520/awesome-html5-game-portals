@@ -28,6 +28,7 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [PlayKovo](https://developer.playkovo.com/submission-rules) | 70% of ad revenue on PlayKovo's own site, 60% on partner sites (launched 2026-12-01); valid traffic only, rates may change; third-party ads you bring are not counted | _unknown_ | PlayKovo SDK (window.PlayKovoSDK global): ads and cloud save/storage | Monthly, USD 100 minimum, balance rolls over; finalized by the 10th of the following month, paid by month end (official submission rules) | 2026-12-19 |
 | [Bounty Board Arcade](https://www.bountyboard.gg/arcade/submit) | Eligible studios receive 90% of finalized attributed ad revenue (rewarded ads via Arcade SDK; build must be platform-hosted) | Single file <=64 MB, total <=250 MB, <=160 files, index.html at root; or link a self-hosted URL | Optional Arcade SDK: leaderboards, cloud saves, multiplayer, rewarded ads | Monthly via Stripe, USD 50 minimum | 2026-12-19 |
 | [Funox](https://dev.funox.com/) | Interstitial and rewarded ads via Funox SDK; developer page states 70-90% of ad revenue on players Funox brings (90% locked for launch partners) and 100% on players the developer brings; exact rate for a game is set in the developer agreement | Game folder with index.html at top level, 100 MB or less in total; square 1:1 logo up to 5 MB | Required: Funox SDK single script loaded from funox.com (do not bundle); four required calls checked in portal preview: init, gameplayStart, gameplayStop, commercialBreak; rewarded ads via rewardedBreak | Monthly revenue share, $25 minimum; payout method not published (unknown) | 2026-12-20 |
+| [FUNTECH](https://funtech.kz/ru/creator) | No ads of any kind; CSP blocks external scripts inside game iframes. No revenue share — FUNTECH is a free, ad-free portal (positioning on the home page). Portal publishes games under a perpetual license; the author can withdraw their game on request | ZIP at most 30 MB, unpacked at most 60 MB, at most 2000 files. index.html and funtech.json at archive root; game-id subdomain per published game (g-<id>.funtech.kz) | FUNTECH SDK v1 (JavaScript, /__funtech/sdk-v1.js served per game): init, ready, exit, lang, loadProgress/saveProgress, praise, submitResult, room API (host-authoritative multiplayer). Template ZIP at /sdk/template.zip. Only the FUNTECH SDK is loaded, external scripts are blocked by CSP | _unknown_ | 2026-12-21 |
 
 ### Playgama
 
@@ -355,6 +356,24 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
   - developerUrl, adsAndRevenueShare, payout minimum — https://dev.funox.com/
   - sdk, saves, payout, submission review time, non-exclusive — https://dev.funox.com/docs/faq/
   - submission, sizeLimit, sdk checklist — https://dev.funox.com/docs/launch-process/
+
+### FUNTECH
+
+- **Developer entry:** [https://funtech.kz/ru/creator](https://funtech.kz/ru/creator)
+- **Size limit:** ZIP at most 30 MB, unpacked at most 60 MB, at most 2000 files. index.html and funtech.json at archive root; game-id subdomain per published game (g-<id>.funtech.kz)
+- **SDK:** FUNTECH SDK v1 (JavaScript, /__funtech/sdk-v1.js served per game): init, ready, exit, lang, loadProgress/saveProgress, praise, submitResult, room API (host-authoritative multiplayer). Template ZIP at /sdk/template.zip. Only the FUNTECH SDK is loaded, external scripts are blocked by CSP
+- **Ads & revenue share:** No ads of any kind; CSP blocks external scripts inside game iframes. No revenue share — FUNTECH is a free, ad-free portal (positioning on the home page). Portal publishes games under a perpetual license; the author can withdraw their game on request
+- **Saves:** FUNTECH SDK: loadProgress() / saveProgress(data) up to 256 KB JSON per game, kept locally for guests and in the account for signed-in players; no raw localStorage reaches the portal
+- **Submission:** Sign in with Google at funtech.kz, open Creator: submit by link (Cloudflare Workers/Pages, open GitHub repository, direct ZIP URL) or ZIP upload; portal copies the files once, runs CSP and size checks, moderation; after publishing the game gets its own g-<id>.funtech.kz subdomain. Any author can submit a game
+- **Payout:** _unknown_
+- **Best for:** Kazakhstan family, children and party HTML5 games in Kazakh / Russian / English
+- **Notes:** Portal and all games are free for players. Multi-language KZ / RU / EN. Three devices: phone, laptop, TV with remote. Author retains copyright; the portal republishes by permission.
+- **Verified:** 2026-12-21
+- **Sources:**
+  - developerUrl, submission — https://funtech.kz/ru/creator
+  - sdk, saves — https://funtech.kz/sdk/README.md
+  - size, submission, sdk — https://github.com/7601978-prog/funtech/blob/master/worker/creator.ts
+  - ads, bestFor — https://funtech.kz
 
 <!-- portals:end -->
 
