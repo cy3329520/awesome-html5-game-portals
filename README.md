@@ -29,6 +29,7 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [Bounty Board Arcade](https://www.bountyboard.gg/arcade/submit) | Eligible studios receive 90% of finalized attributed ad revenue (rewarded ads via Arcade SDK; build must be platform-hosted) | Single file <=64 MB, total <=250 MB, <=160 files, index.html at root; or link a self-hosted URL | Optional Arcade SDK: leaderboards, cloud saves, multiplayer, rewarded ads | Monthly via Stripe, USD 50 minimum | 2026-12-19 |
 | [Funox](https://dev.funox.com/) | Interstitial and rewarded ads via Funox SDK; developer page states 70-90% of ad revenue on players Funox brings (90% locked for launch partners) and 100% on players the developer brings; exact rate for a game is set in the developer agreement | Game folder with index.html at top level, 100 MB or less in total; square 1:1 logo up to 5 MB | Required: Funox SDK single script loaded from funox.com (do not bundle); four required calls checked in portal preview: init, gameplayStart, gameplayStop, commercialBreak; rewarded ads via rewardedBreak | Monthly revenue share, $25 minimum; payout method not published (unknown) | 2026-12-20 |
 | [FUNTECH](https://funtech.kz/ru/creator) | No ads of any kind; CSP blocks external scripts inside game iframes. No revenue share — FUNTECH is a free, ad-free portal (positioning on the home page). Portal publishes games under a perpetual license; the author can withdraw their game on request | ZIP at most 30 MB, unpacked at most 60 MB, at most 2000 files. index.html and funtech.json at archive root; game-id subdomain per published game (g-<id>.funtech.kz) | FUNTECH SDK v1 (JavaScript, /__funtech/sdk-v1.js served per game): init, ready, exit, lang, loadProgress/saveProgress, praise, submitResult, room API (host-authoritative multiplayer). Template ZIP at /sdk/template.zip. Only the FUNTECH SDK is loaded, external scripts are blocked by CSP | _unknown_ | 2026-12-21 |
+| [Game Jolt](https://gamejolt.com/marketplace) | Marketplace sales: developer sets Game Jolt's percentage, capped at less than 10%; fixed price or pay-what-you-want per item. Charged stickers: a share of that day's platform ad revenue, converted to Gems (1 Gem = 1 cent USD) | _unknown_ | Optional Game Jolt Game API: trophies, leaderboards, cloud data storage, sessions; no SDK required to upload a browser build (third-party summary) | Gems held 7 business days; minimum withdrawal $20 USD / 2,000 Gems, then automatic monthly payouts within first 15 days of following month via PayPal, wire transfer or ACH; Game Jolt handles taxes incl. VAT | 2026-12-21 |
 
 ### Playgama
 
@@ -374,6 +375,25 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
   - sdk, saves — https://funtech.kz/sdk/README.md
   - size, submission, sdk — https://github.com/7601978-prog/funtech/blob/master/worker/creator.ts
   - ads, bestFor — https://funtech.kz
+
+### Game Jolt
+
+- **Developer entry:** [https://gamejolt.com/marketplace](https://gamejolt.com/marketplace)
+- **Size limit:** _unknown_
+- **SDK:** Optional Game Jolt Game API: trophies, leaderboards, cloud data storage, sessions; no SDK required to upload a browser build (third-party summary)
+- **Ads & revenue share:** Marketplace sales: developer sets Game Jolt's percentage, capped at less than 10%; fixed price or pay-what-you-want per item. Charged stickers: a share of that day's platform ad revenue, converted to Gems (1 Gem = 1 cent USD)
+- **Saves:** Optional Game API cloud data storage syncs saved games and other data to the player's account (or globally per game)
+- **Submission:** Create a game page, add a package/release and upload a browser build (HTML platform type; one browser type per release), then publish the release; releases start hidden. No community judgment vote described
+- **Payout:** Gems held 7 business days; minimum withdrawal $20 USD / 2,000 Gems, then automatic monthly payouts within first 15 days of following month via PayPal, wire transfer or ACH; Game Jolt handles taxes incl. VAT
+- **Best for:** Indie browser/downloadable games that want a community page plus optional sales, similar to itch.io
+- **Notes:** Browser builds are one build type inside a package release; paid packages cannot include browser uploads per third-party summary (unverified on official pages read). Size limit not published on official pages read.
+- **Verified:** 2026-12-21
+- **Sources:**
+  - developerUrl, ads, payout — https://gamejolt.com/marketplace
+  - ads, payout — https://gamejolt.com/help-docs/creators/monies
+  - sdk, saves — https://gamejolt.com/game-api
+  - submission (official help source) — https://raw.githubusercontent.com/gamejolt/doc-help/main/src/dev-packages/index.md
+  - submission, sdk, bestFor (third-party summary) — https://manalens.dev/blog/newgrounds-vs-game-jolt
 
 <!-- portals:end -->
 
