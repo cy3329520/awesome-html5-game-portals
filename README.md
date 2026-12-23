@@ -31,6 +31,7 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [FUNTECH](https://funtech.kz/ru/creator) | No ads of any kind; CSP blocks external scripts inside game iframes. No revenue share — FUNTECH is a free, ad-free portal (positioning on the home page). Portal publishes games under a perpetual license; the author can withdraw their game on request | ZIP at most 30 MB, unpacked at most 60 MB, at most 2000 files. index.html and funtech.json at archive root; game-id subdomain per published game (g-<id>.funtech.kz) | FUNTECH SDK v1 (JavaScript, /__funtech/sdk-v1.js served per game): init, ready, exit, lang, loadProgress/saveProgress, praise, submitResult, room API (host-authoritative multiplayer). Template ZIP at /sdk/template.zip. Only the FUNTECH SDK is loaded, external scripts are blocked by CSP | _unknown_ | 2026-12-21 |
 | [Game Jolt](https://gamejolt.com/marketplace) | Marketplace sales: developer sets Game Jolt's percentage, capped at less than 10%; fixed price or pay-what-you-want per item. Charged stickers: a share of that day's platform ad revenue, converted to Gems (1 Gem = 1 cent USD) | _unknown_ | Optional Game Jolt Game API: trophies, leaderboards, cloud data storage, sessions; no SDK required to upload a browser build (third-party summary) | Gems held 7 business days; minimum withdrawal $20 USD / 2,000 Gems, then automatic monthly payouts within first 15 days of following month via PayPal, wire transfer or ACH; Game Jolt handles taxes incl. VAT | 2026-12-21 |
 | [Armor Games](https://developers.armorgames.com/docs/introduction/overview/) | No published percentage; negotiated options include paid Armor Games branding/links in the game, in-game purchases via their API, and timed site exclusivity (described as one of the highest-paying options) (official developer docs) | _unknown_ | Optional Armor Games API: accounts, saves and in-game purchases (official developer docs) | _unknown_ | 2026-12-22 |
+| [I Love Web Games](https://ilovewebgames.com/submit-game/) | Portal takes no cut: either embed your own build from your own URL so your ads keep running, or embed a Playgama/GameMonetize/GamePix version and the network pays your usual share (official developer guide) | _unknown_ | No portal SDK described; games are embedded from your own URL or via a network build (official developer guide) | Paid by your own ads or your network; portal itself pays nothing and takes nothing | 2026-12-23 |
 
 ### Playgama
 
@@ -412,6 +413,22 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 - **Verified:** 2026-12-22
 - **Sources:**
   - sdk, adsAndRevenueShare, saves, submission, bestFor (official developer docs) — https://developers.armorgames.com/docs/introduction/overview/
+
+### I Love Web Games
+
+- **Developer entry:** [https://ilovewebgames.com/submit-game/](https://ilovewebgames.com/submit-game/)
+- **Size limit:** _unknown_
+- **SDK:** No portal SDK described; games are embedded from your own URL or via a network build (official developer guide)
+- **Ads & revenue share:** Portal takes no cut: either embed your own build from your own URL so your ads keep running, or embed a Playgama/GameMonetize/GamePix version and the network pays your usual share (official developer guide)
+- **Saves:** _unknown_
+- **Submission:** Free submission form; a real person plays every game, usually within about two days; accepted games get their own page with credit and a link back; non-exclusive
+- **Payout:** Paid by your own ads or your network; portal itself pays nothing and takes nothing
+- **Best for:** Finished HTML5 games that want an extra non-exclusive listing with a human review and a link back, stacked on top of existing portal/network deals
+- **Notes:** Curated portal; official pages state 1,500+ games submitted, 163 indie games published, typical review about 2 days, $0 fees and no revenue cut (checked 2026-12-23). Optional paid sponsored row exists and is stated to never affect review. Size limit and save handling not published on pages read, marked unknown.
+- **Verified:** 2026-12-23
+- **Sources:**
+  - sdk, adsAndRevenueShare, submission, bestFor, payout (official developer guide) — https://ilovewebgames.com/publish-html5-game
+  - submission, review time, fees (official submit page) — https://ilovewebgames.com/submit-game/
 
 <!-- portals:end -->
 
