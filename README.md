@@ -33,6 +33,7 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [Armor Games](https://developers.armorgames.com/docs/introduction/overview/) | No published percentage; negotiated options include paid Armor Games branding/links in the game, in-game purchases via their API, and timed site exclusivity (described as one of the highest-paying options) (official developer docs) | _unknown_ | Optional Armor Games API: accounts, saves and in-game purchases (official developer docs) | _unknown_ | 2026-12-22 |
 | [I Love Web Games](https://ilovewebgames.com/submit-game/) | Portal takes no cut: either embed your own build from your own URL so your ads keep running, or embed a Playgama/GameMonetize/GamePix version and the network pays your usual share (official developer guide) | _unknown_ | No portal SDK described; games are embedded from your own URL or via a network build (official developer guide) | Paid by your own ads or your network; portal itself pays nothing and takes nothing | 2026-12-23 |
 | [heyVR](https://developer.heyvr.io/) | Two streams (official developer page): in-game ads and IAP via heyVR Coins/Inventory SDK. Ads: developer receives ad revenue share less 30% (i.e. 70% of gross collected, minus tax/refunds/costs) per Advertisement Agreement. IAP: $0.049 per Coin earned; first $250/month per game with no revenue share taken, heyVR takes 30% on additional in-game sales earnings (Monetization API Terms section 3.5) | Maximum upload size per game build 300 MB (official requirements page); index.html at ZIP root or single directory containing it; no executable file types (exe/php/py/cgi) | Optional Gameplay SDK (saves, leaderboards, inventory items, multiplayer); not required to publish | Monthly. IAP: wire transfer, one payment in Euro per month 28 calendar days after month end, payout threshold $250 (sections 3.7-3.8). Ads: paid 80 days after the calendar month in which balance reaches the $250 threshold (Advertisement Agreement) | 2026-12-25 |
+| [SameRound](https://sameroundgames.com/for-creators/) | Directory takes no cut and runs no ad SDK: Play buttons link straight to the developer's official URL (never an iframe embed), so creators keep 100% of their own monetization; zero listing fees and no pay-to-rank for organic placement (official creator page) | _unknown_ | None required: directory links directly to the creator's hosted web game URL, no iframe wrapping or SDK lock-in | No platform payout or fee; creators keep their own site traffic and monetization | 2026-12-26 |
 
 ### Playgama
 
@@ -449,6 +450,21 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
   - adsAndRevenueShare ads (less 30%), payout ads 80 days/$250 threshold — https://heyvr.io/hc/legal/heyVR-advertisement-agreement
   - sizeLimit 300MB, index.html structure, content rules — https://docs.heyvr.io/en/game-development/requirements
   - saves via SDK account-tied, developer dashboard — https://docs.heyvr.io/en/getting-started/for-developers
+
+### SameRound
+
+- **Developer entry:** [https://sameroundgames.com/for-creators/](https://sameroundgames.com/for-creators/)
+- **Size limit:** _unknown_
+- **SDK:** None required: directory links directly to the creator's hosted web game URL, no iframe wrapping or SDK lock-in
+- **Ads & revenue share:** Directory takes no cut and runs no ad SDK: Play buttons link straight to the developer's official URL (never an iframe embed), so creators keep 100% of their own monetization; zero listing fees and no pay-to-rank for organic placement (official creator page)
+- **Saves:** _unknown_
+- **Submission:** Free web form at /for-creators/ with official game URL and friend-play mechanics (same daily challenge, spoiler-free score share, or live room); team reviews mechanics before publishing; non-exclusive
+- **Payout:** No platform payout or fee; creators keep their own site traffic and monetization
+- **Best for:** Indie multiplayer and daily browser games wanting a free, human-verified directory listing that sends players to their own hosted URL
+- **Notes:** Human-verified directory focused on no-download multiplayer and daily browser games (61 verified games listed on the creator page at verification). One clearly labelled featured banner slot is reserved for future sponsorship; organic ordering is rule-based. Traffic scale not published (unknown).
+- **Verified:** 2026-12-26
+- **Sources:**
+  - developerUrl, submission, sdk (none required, direct outbound links/no iframe), adsAndRevenueShare (no cut, zero fees, no pay-to-rank), payout (none), bestFor (multiplayer/daily focus), 61 verified games, labelled featured slot — https://sameroundgames.com/for-creators/
 
 <!-- portals:end -->
 
