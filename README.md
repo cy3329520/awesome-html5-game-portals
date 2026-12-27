@@ -34,6 +34,9 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [I Love Web Games](https://ilovewebgames.com/submit-game/) | Portal takes no cut: either embed your own build from your own URL so your ads keep running, or embed a Playgama/GameMonetize/GamePix version and the network pays your usual share (official developer guide) | _unknown_ | No portal SDK described; games are embedded from your own URL or via a network build (official developer guide) | Paid by your own ads or your network; portal itself pays nothing and takes nothing | 2026-12-23 |
 | [heyVR](https://developer.heyvr.io/) | Two streams (official developer page): in-game ads and IAP via heyVR Coins/Inventory SDK. Ads: developer receives ad revenue share less 30% (i.e. 70% of gross collected, minus tax/refunds/costs) per Advertisement Agreement. IAP: $0.049 per Coin earned; first $250/month per game with no revenue share taken, heyVR takes 30% on additional in-game sales earnings (Monetization API Terms section 3.5) | Maximum upload size per game build 300 MB (official requirements page); index.html at ZIP root or single directory containing it; no executable file types (exe/php/py/cgi) | Optional Gameplay SDK (saves, leaderboards, inventory items, multiplayer); not required to publish | Monthly. IAP: wire transfer, one payment in Euro per month 28 calendar days after month end, payout threshold $250 (sections 3.7-3.8). Ads: paid 80 days after the calendar month in which balance reaches the $250 threshold (Advertisement Agreement) | 2026-12-25 |
 | [SameRound](https://sameroundgames.com/for-creators/) | Directory takes no cut and runs no ad SDK: Play buttons link straight to the developer's official URL (never an iframe embed), so creators keep 100% of their own monetization; zero listing fees and no pay-to-rank for organic placement (official creator page) | _unknown_ | None required: directory links directly to the creator's hosted web game URL, no iframe wrapping or SDK lock-in | No platform payout or fee; creators keep their own site traffic and monetization | 2026-12-26 |
+| [Coolmath Games](https://developers.coolmathgames.com/) | No revenue share: Coolmath purchases a non-exclusive license to host the game (official submission page); license fee amount not published. In-game ads (including ads for your own site/company) must be removed | _unknown_ | Simple Coolmath SDK must be added if licensed (official developer page); SDK details not published on pages read | _unknown_ | 2026-12-27 |
+| [Famobi](https://famobi.com/developers) | Famobi monetizes the game across its affiliate network with a revenue share described as 'Lifetime-Cashflow' (official developer page); percentage not published | No hard cap published; official API docs prefer under 2 MB total, over 10 MB called 'worst solution', lazy loading required above 5 MB | Famobi Game API (official API docs); branding options and Famobi Game Services documented at developers.famobi.com | _unknown_ | 2026-12-27 |
+| [SOFTGAMES](https://softgames.com/html5-game-publishing) | Sponsorship options 'from instant cash to long-term revenue shares' for HTML5 games (official publishing page); no percentage published | _unknown_ | _unknown_ | _unknown_ | 2026-12-27 |
 
 ### Playgama
 
@@ -465,6 +468,54 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 - **Verified:** 2026-12-26
 - **Sources:**
   - developerUrl, submission, sdk (none required, direct outbound links/no iframe), adsAndRevenueShare (no cut, zero fees, no pay-to-rank), payout (none), bestFor (multiplayer/daily focus), 61 verified games, labelled featured slot — https://sameroundgames.com/for-creators/
+
+### Coolmath Games
+
+- **Developer entry:** [https://developers.coolmathgames.com/](https://developers.coolmathgames.com/)
+- **Size limit:** _unknown_
+- **SDK:** Simple Coolmath SDK must be added if licensed (official developer page); SDK details not published on pages read
+- **Ads & revenue share:** No revenue share: Coolmath purchases a non-exclusive license to host the game (official submission page); license fee amount not published. In-game ads (including ads for your own site/company) must be removed
+- **Saves:** _unknown_
+- **Submission:** Curated: submit via Google Form linked from developers.coolmathgames.com; team plays/reviews and replies if it fits. HTML5 only; 'thinking' game (logic/strategy/problem solving, math not required); no violence or foul language; no ads, no external links, no stats counters reporting back, name-entry must be disableable. Developer retains full control/IP and may release elsewhere
+- **Payout:** _unknown_
+- **Best for:** Polished logic/strategy/puzzle HTML5 games that fit a family-friendly curated portal and can trade ads for a flat non-exclusive license fee
+- **Notes:** Official developer page claims millions of monthly players and homepage featuring for new games (portal's own claim, unverified). License fee, payout method/threshold, size limit and save handling not published, marked null.
+- **Verified:** 2026-12-27
+- **Sources:**
+  - developerUrl, submission form, sdk, non-exclusive/IP retention, bestFor — https://developers.coolmathgames.com/
+  - adsAndRevenueShare license purchase, submission requirements — https://coolmathgames.com/submit-a-game
+
+### Famobi
+
+- **Developer entry:** [https://famobi.com/developers](https://famobi.com/developers)
+- **Size limit:** No hard cap published; official API docs prefer under 2 MB total, over 10 MB called 'worst solution', lazy loading required above 5 MB
+- **SDK:** Famobi Game API (official API docs); branding options and Famobi Game Services documented at developers.famobi.com
+- **Ads & revenue share:** Famobi monetizes the game across its affiliate network with a revenue share described as 'Lifetime-Cashflow' (official developer page); percentage not published
+- **Saves:** _unknown_
+- **Submission:** Submit via form linked from famobi.com/developers or famobi.com/#game-submission per official API docs; requirements include loading animation with percentage, no external scripts/fonts, iframe compatibility, fullscreen responsive layout, localization if text present
+- **Payout:** _unknown_
+- **Best for:** Small, text-light casual HTML5 games suited to wide affiliate-network syndication rather than a single destination portal
+- **Notes:** Revenue-share percentage, payout threshold/method and save handling not published on official pages read, marked null. Do not cite third-party/2015 figures as current terms.
+- **Verified:** 2026-12-27
+- **Sources:**
+  - developerUrl, adsAndRevenueShare, submission form, bestFor (affiliate-network syndication) — https://famobi.com/developers
+  - sdk, developer docs entry — https://developers.famobi.com/
+  - sizeLimit preference, submission requirements, sdk — https://sites.google.com/a/famobi.com/api-docs/home
+
+### SOFTGAMES
+
+- **Developer entry:** [https://softgames.com/html5-game-publishing](https://softgames.com/html5-game-publishing)
+- **Size limit:** _unknown_
+- **SDK:** _unknown_
+- **Ads & revenue share:** Sponsorship options 'from instant cash to long-term revenue shares' for HTML5 games (official publishing page); no percentage published
+- **Saves:** _unknown_
+- **Submission:** Direct submission via the official HTML5 publishing page; SOFTGAMES provides QA, localization, legal support and a reporting dashboard, and distributes via a claimed 2,500 global partners (portal's own claim)
+- **Payout:** _unknown_
+- **Best for:** Finished casual HTML5 games open to a negotiated sponsorship (flat cash or revenue share) with network distribution
+- **Notes:** Deal terms negotiated per game; share percentage, payout threshold/method, SDK and size limit not published on official page read, marked null. Also publishes Messenger Games.
+- **Verified:** 2026-12-27
+- **Sources:**
+  - developerUrl, adsAndRevenueShare, submission, bestFor — https://softgames.com/html5-game-publishing
 
 <!-- portals:end -->
 
