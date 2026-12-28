@@ -11,7 +11,7 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | Portal | Ads & revenue share | Size limit | SDK | Payout | Verified |
 |---|---|---|---|---|---|
 | [Playgama](https://developer.playgama.com/) | In-game ads + IAP (IAP needs prior approval) via Bridge. Monthly net revenue share per developer terms: 50% on playgama.com, 50% on Partner Network, tiered 70%/80%/90% on third-party platforms (first $1,000 / $1,000-3,000 / above $3,000), 75% on YouTube Playables | Archive of all files up to 300 MB, index.html at archive root, Latin-only file/folder names (third-party summary of official technical requirements) | Required: Playgama Bridge SDK (ads, saves, payments, leaderboards; ads/payments only via Bridge, no third-party ads or external analytics) | Withdraw from $100 via PayPal, Wise, crypto or bank transfer (official blog/FAQ summary); terms say payment within 60 business days after Playgama is paid in full, against developer invoice | 2026-12-17 |
-| [CrazyGames](https://docs.crazygames.com/) | Ads only via SDK: midgame, rewarded video, in-game banners; IAP only for selected games. No published revenue-share percentage: terms calculate monthly compensation from users reached, ad performance and advertiser interest, paid only for Full Launch games meeting SDK/no-other-ads/originality conditions | Initial download at most 50 MB (at most 20 MB to be eligible for mobile homepage); total at most 250 MB; at most 1,500 files; without SDK the total counts as initial download; relative paths | CrazyGames SDK (HTML5 v3): optional for Basic Launch (send gameplayStart if integrated), required for Full Launch (gameplayStart/Stop plus Data/User modules where applicable) | Monthly via Tipalti, minimum EUR 100, balance rolls over; wire/ACH/eCheck/PayPal depending on country | 2026-12-17 |
+| [CrazyGames](https://docs.crazygames.com/) | Ads only via SDK: midgame, rewarded video, in-game banners; IAP only for selected games. No published revenue-share percentage: terms calculate monthly compensation from users reached, ad performance and advertiser interest, paid only for Full Launch games meeting SDK/no-other-ads/originality conditions; Developer Terms (2026-04-14) section 5.5: keeping a Full Launch game exclusive to CrazyGames among browser sites for 2 months raises compensation by 50% (Steam/App Store/Google Play do not count as browser sites) | Initial download at most 50 MB (at most 20 MB to be eligible for mobile homepage); total at most 250 MB; at most 1,500 files; without SDK the total counts as initial download; relative paths | CrazyGames SDK (HTML5 v3): optional for Basic Launch (send gameplayStart if integrated), required for Full Launch (gameplayStart/Stop plus Data/User modules where applicable) | Monthly via Tipalti, minimum EUR 100, balance rolls over; wire/ACH/eCheck/PayPal depending on country | 2026-12-28 |
 | [Poki](https://developers.poki.com/guide/share) | Poki SDK ads only: commercialBreak() interstitials and rewardedBreak(); no IAP or other ad systems. Indicative share per developer guide (final terms in agreement): 50/50 when Poki brings the player, 100% to developer for direct traffic. Default web exclusivity; non-exclusive is a one-time license fee with no share | _unknown_ | Required: Poki SDK with correct events (gameplayStart on first player input, gameplayStop on interruption, no repeated consecutive events) for Web Fit testing and release | Wire transfer or PayPal, currency selectable, billing set in Poki for Developers after release; minimum threshold and schedule not published | 2026-12-17 |
 | [itch.io](https://itch.io/docs/creators/getting-started) | No ad model; sales/donations with Open Revenue Sharing: developer chooses 0%-100% to itch.io (10% default example) plus payment processing (typically $0.30 + 2.9%). Browser-playable HTML5 games can only take donations; paid access must be Downloadable | HTML5 ZIP extracted: at most 1,000 files, at most 500 MB total, at most 200 MB per file, path names at most 240 chars, UTF-8 case-sensitive; new accounts have an unpublished upload limit (can request increase) | None required: self-publish a ZIP (index.html entry for multi-file) or a single self-contained .html | Direct to you (own PayPal/Stripe, no itch.io threshold) or Collected by itch.io (PayPal/Payoneer, funds available 7 days after sale, $5.00 minimum, payout review at least 7 days typically 10-14, tax interview required first) | 2026-12-17 |
 | [Wavedash](https://wavedash.com/developers) | No ad share described; monetization is Paid Content ($0.99-$99.99) plus Donations with Wavedash taking 10% plus a $0.50 flat fee per transaction, plus a monthly Creator Fund pool split by share of qualified playtime (opt-in per game, no marketplace fee) | Developer Portal upload up to 1 GB uncompressed (build folder or zip); larger builds via CLI per third-party summary | One required call: Wavedash.init() after load (SDK auto-injected, nothing to install); multiplayer, achievements, leaderboards, cloud saves and Paid Content optional; native bindings for Godot/Unity/Defold, JavaScript API otherwise | Stripe Connect, paid on the 1st monthly, minimum available balance $20 (rolls over); sales funds available 48 hours after purchase; Creator Fund paid with the next monthly payout at the same $20 threshold | 2026-12-17 |
@@ -37,6 +37,9 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [Coolmath Games](https://developers.coolmathgames.com/) | No revenue share: Coolmath purchases a non-exclusive license to host the game (official submission page); license fee amount not published. In-game ads (including ads for your own site/company) must be removed | _unknown_ | Simple Coolmath SDK must be added if licensed (official developer page); SDK details not published on pages read | _unknown_ | 2026-12-27 |
 | [Famobi](https://famobi.com/developers) | Famobi monetizes the game across its affiliate network with a revenue share described as 'Lifetime-Cashflow' (official developer page); percentage not published | No hard cap published; official API docs prefer under 2 MB total, over 10 MB called 'worst solution', lazy loading required above 5 MB | Famobi Game API (official API docs); branding options and Famobi Game Services documented at developers.famobi.com | _unknown_ | 2026-12-27 |
 | [SOFTGAMES](https://softgames.com/html5-game-publishing) | Sponsorship options 'from instant cash to long-term revenue shares' for HTML5 games (official publishing page); no percentage published | _unknown_ | _unknown_ | _unknown_ | 2026-12-27 |
+| [Google GameSnacks](https://adsense.google.com/adsense/gamesnacks/developer) | Interstitial and rewarded ads via the GameSnacks SDK only (no own ads, IAP, sponsorships or outbound links); official GameSnacks for Developers Agreement sets the Revenue Share Percentage at 40% of Ad Revenues (net revenue as determined under AdSense terms) | Single file under 10 MiB, total game at most 100 MiB excluding marketing assets; relative paths, lowercase filenames; portrait/responsive best, load under 5 seconds | GameSnacks Developer SDK required; loading other ad APIs (e.g. adsbygoogle) is prohibited; saves go through the SDK storage interface | Paid through an active AdSense account (required by the agreement); GameSnacks-specific threshold and cycle not separately published (unknown) | 2026-12-28 |
+| [Foundplay](https://foundplay.io/for-developers) | Directory takes 0% and charges no listing fee; Play links to the developer's own URL (optional Instant Play iframe), so creators keep 100% of their own ads/sales; optional paid Boost from $7.50 per 20 plays (official page price at verification) | _unknown_ | None required | No platform payout; creators keep their own monetization | 2026-12-28 |
+| [PaperFox](https://paperfox.studio/submit-game) | 50% of pre-game and between-round ad revenue (official page calls it a launch deal, changes announced in advance); non-exclusive | _unknown_ | _unknown_ | Monthly after reaching a payout minimum; minimum amount and payment methods not published (unknown) | 2026-12-28 |
 
 ### Playgama
 
@@ -63,19 +66,20 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 - **Developer entry:** [https://docs.crazygames.com/](https://docs.crazygames.com/)
 - **Size limit:** Initial download at most 50 MB (at most 20 MB to be eligible for mobile homepage); total at most 250 MB; at most 1,500 files; without SDK the total counts as initial download; relative paths
 - **SDK:** CrazyGames SDK (HTML5 v3): optional for Basic Launch (send gameplayStart if integrated), required for Full Launch (gameplayStart/Stop plus Data/User modules where applicable)
-- **Ads & revenue share:** Ads only via SDK: midgame, rewarded video, in-game banners; IAP only for selected games. No published revenue-share percentage: terms calculate monthly compensation from users reached, ad performance and advertiser interest, paid only for Full Launch games meeting SDK/no-other-ads/originality conditions
+- **Ads & revenue share:** Ads only via SDK: midgame, rewarded video, in-game banners; IAP only for selected games. No published revenue-share percentage: terms calculate monthly compensation from users reached, ad performance and advertiser interest, paid only for Full Launch games meeting SDK/no-other-ads/originality conditions; Developer Terms (2026-04-14) section 5.5: keeping a Full Launch game exclusive to CrazyGames among browser sites for 2 months raises compensation by 50% (Steam/App Store/Google Play do not count as browser sites)
 - **Saves:** SDK Data module for cross-device persistent data (localStorage-style API; third parties report a 1 MB cap); required for Full Launch where applicable
 - **Submission:** Complete payout onboarding first (payments can be held); QA team plays and reviews; Basic Launch (limited audience 7-21 days, no monetization), then full SDK + QA for Full Launch; description, instructions, covers and videos required
 - **Payout:** Monthly via Tipalti, minimum EUR 100, balance rolls over; wire/ACH/eCheck/PayPal depending on country
 - **Best for:** _unknown_
 - **Notes:** Do not cite game-jam 60%/70% figures as the standard share; the regular percentage is unpublished. Payout timing statements conflict (NET 60 vs 30 days after invoice).
-- **Verified:** 2026-12-17
+- **Verified:** 2026-12-28
 - **Sources:**
   - developerUrl, submission, sdk — https://docs.crazygames.com/
   - submission, sdk — https://docs.crazygames.com/faq/
   - sdk, saves, ads — https://docs.crazygames.com/sdk/intro/
   - size, ads, payout, submission (third-party summary) — https://portalready.world/portals/crazygames/
   - size, submission (third-party summary) — https://launchkoi.com/guides/web-game-publishing-checklist
+  - adsAndRevenueShare (2-month browser exclusivity +50% compensation, Developer Terms 2026-04-14 section 5.5) — https://files.crazygames.com/documents/developer_terms_20260414.pdf
 
 ### Poki
 
@@ -516,6 +520,54 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 - **Verified:** 2026-12-27
 - **Sources:**
   - developerUrl, adsAndRevenueShare, submission, bestFor — https://softgames.com/html5-game-publishing
+
+### Google GameSnacks
+
+- **Developer entry:** [https://adsense.google.com/adsense/gamesnacks/developer](https://adsense.google.com/adsense/gamesnacks/developer)
+- **Size limit:** Single file under 10 MiB, total game at most 100 MiB excluding marketing assets; relative paths, lowercase filenames; portrait/responsive best, load under 5 seconds
+- **SDK:** GameSnacks Developer SDK required; loading other ad APIs (e.g. adsbygoogle) is prohibited; saves go through the SDK storage interface
+- **Ads & revenue share:** Interstitial and rewarded ads via the GameSnacks SDK only (no own ads, IAP, sponsorships or outbound links); official GameSnacks for Developers Agreement sets the Revenue Share Percentage at 40% of Ad Revenues (net revenue as determined under AdSense terms)
+- **Saves:** _unknown_
+- **Submission:** Upload a bundle (game.json required) in the AdSense Developer Console, test, then request Publish; Google reviews technical quality, content and QA. Guide notes the program is still in development with limited early partners plus an interest form, so openness is unconfirmed
+- **Payout:** Paid through an active AdSense account (required by the agreement); GameSnacks-specific threshold and cycle not separately published (unknown)
+- **Best for:** Small, fast portrait casual HTML5 games aiming at Google Play Games app, gamesnacks.com and OEM partner surfaces
+- **Notes:** Do not confuse the 40% developer share with the separate 60% distribution-partner agreement. Third-party claims that the percentage is unpublished are outdated.
+- **Verified:** 2026-12-28
+- **Sources:**
+  - adsAndRevenueShare (40% of Ad Revenues), payout (AdSense account required), bestFor — https://support.google.com/adsense/answer/14115588
+  - sizeLimit, sdk — https://developers.google.com/gamesnacks/developer/requirements.md.txt
+  - submission (Developer Console flow) — https://support.google.com/adsense/answer/13423011
+  - submission (limited early partners) — https://support.google.com/adsense/answer/13421504
+
+### Foundplay
+
+- **Developer entry:** [https://foundplay.io/for-developers](https://foundplay.io/for-developers)
+- **Size limit:** _unknown_
+- **SDK:** None required
+- **Ads & revenue share:** Directory takes 0% and charges no listing fee; Play links to the developer's own URL (optional Instant Play iframe), so creators keep 100% of their own ads/sales; optional paid Boost from $7.50 per 20 plays (official page price at verification)
+- **Saves:** _unknown_
+- **Submission:** Free submission of a live URL (Vercel/Netlify/GitHub Pages/itch.io/own domain) at foundplay.io/submit or via Creator API; passing submission checks can go live immediately, daily picks at 6 AM PT; AI/vibe-coded games welcome; non-exclusive
+- **Payout:** No platform payout; creators keep their own monetization
+- **Best for:** Indie and vibe-coded browser games wanting a free directory listing that sends players to their own hosted URL
+- **Notes:** Official page listed 6,895 games at verification; traffic scale not published (unknown).
+- **Verified:** 2026-12-28
+- **Sources:**
+  - developerUrl, submission, sdk (none), adsAndRevenueShare (0% cut, no fee, Boost price), payout (none), game count, bestFor — https://foundplay.io/for-developers
+
+### PaperFox
+
+- **Developer entry:** [https://paperfox.studio/submit-game](https://paperfox.studio/submit-game)
+- **Size limit:** _unknown_
+- **SDK:** _unknown_
+- **Ads & revenue share:** 50% of pre-game and between-round ad revenue (official page calls it a launch deal, changes announced in advance); non-exclusive
+- **Saves:** _unknown_
+- **Submission:** Free review submission; accepted games pay a one-time $50 listing fee before going live; child-safe content, no malicious/pop-up behaviour; AI games accepted with tool disclosure; also lists on unnamed partner sites
+- **Payout:** Monthly after reaching a payout minimum; minimum amount and payment methods not published (unknown)
+- **Best for:** Small casual games willing to pay a listing fee for a curated portal plus partner-site placement
+- **Notes:** New small portal: partner sites unnamed (official page claims 20,000 monthly players, names given by email), payout minimum unpublished, and the $50 post-acceptance fee is the main risk to weigh.
+- **Verified:** 2026-12-28
+- **Sources:**
+  - developerUrl, submission ($50 fee after acceptance), adsAndRevenueShare (50%), payout (monthly, minimum unpublished), bestFor — https://paperfox.studio/submit-game
 
 <!-- portals:end -->
 
