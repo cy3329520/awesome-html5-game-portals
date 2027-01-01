@@ -55,6 +55,7 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [GameBooth](https://gamebooth.online/developers/) | 50% ad revenue share (official developer page) | Zip up to 20 MB with index.html at root, relative paths only | Required: bundle the GameBooth SDK to call interstitial/rewarded ads; no own ads, no external network requests | Monthly via PayPal or Wise once balance exceeds USD 50 | 2027-01-01 |
 | [Spielcade](https://spielcade.com/developers) | Up to 70% ad revenue share (official developer page) | _unknown_ | Required: include the Spielcade SDK script | Net-30 monthly from USD 50 via Stripe, PayPal or bank transfer | 2027-01-01 |
 | [PlayMesa](https://www.playmesa.com/en/for-developers) | No ads and ad-bearing games are not accepted; player donations split 80% creator / 20% platform, possibly after transaction fees (official developer page) | Under 100 MB and 1000 files | Optional Mesa SDK (leaderboards, saves) | Monthly from USD 25 via Wise | 2027-01-01 |
+| [Rocket Sloth Launch](https://rocketsloth.ai/launch/submit) | _unknown_ | _unknown_ | No SDK needed to list a game by URL | _unknown_ | 2027-01-01 |
 
 ### Playgama
 
@@ -816,6 +817,23 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 - **Verified:** 2027-01-01
 - **Sources:**
   - adsAndRevenueShare, payout, sdk, sizeLimit, saves, submission, bestFor — https://www.playmesa.com/en/for-developers
+
+### Rocket Sloth Launch
+
+- **Developer entry:** [https://rocketsloth.ai/launch/submit](https://rocketsloth.ai/launch/submit)
+- **Size limit:** _unknown_
+- **SDK:** No SDK needed to list a game by URL
+- **Ads & revenue share:** _unknown_
+- **Saves:** _unknown_
+- **Submission:** Free. Choose Games and submit the public HTTPS URL, name, tagline, description, maker name and contact email. Approved games get a directory profile after automated review.
+- **Payout:** _unknown_
+- **Best for:** Developers with a public browser game built using AI coding tools
+- **Notes:** The games category links players to the developer’s site. The 5 MB limit applies to the optional screenshot.
+- **Verified:** 2027-01-01
+- **Sources:**
+  - developerUrl, submission, bestFor (free listing, AI coding tools and automated review) — https://rocketsloth.ai/launch/submit
+  - submission, sdk (required fields for a URL listing), notes (optional screenshot limit) — https://rocketsloth.ai/llms.txt
+  - bestFor, notes (games category and external Visit links) — https://rocketsloth.ai/launch/c/games
 
 <!-- portals:end -->
 
