@@ -51,6 +51,10 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [California Games](https://californiagames.io/en/developers) | 50% of net ad revenue on house/search traffic and 80% on players the developer brings via referral link; ads only through the SDK, no external ads or tracking; non-exclusive and no publishing fee | _unknown_ | Required: one-script-tag California Games SDK (loading events, gameplay start/stop, ad breaks, rewarded ads and banners); QA inspector shows SDK events before submission | Earnings shown in real time in the developer area; payouts currently only by Pix (Brazil), international payouts on the roadmap (developers outside Brazil can publish and accumulate); payout minimum not published | 2026-12-31 |
 | [GameFunLife](https://developer.gamefunlife.com/) | 70% of net ad revenue to the developer on gamefunlife.com and partner-site embeds; preroll, interstitial and rewarded ads through Google H5 Games Ads; non-exclusive, but the submitted build may use only the GameFunLife SDK and no other ad networks, and the game stays listed at least 6 months | _unknown_ | Required: GameFunLife SDK loaded from gamefunlife.com (branded loading screen, GFL.gameReady(), interstitial and rewarded ads with pause/mute events); HTML5 engines and Unity WebGL | Request payout once the balance passes USD 50, by Payoneer, PayPal, USDT (TRC20 or BEP20) or bank transfer; GameFunLife covers the transfer fee for Payoneer and USDT | 2026-12-31 |
 | [gd.games (GDevelop)](https://wiki.gdevelop.io/gdevelop5/monetization/) | Ads on the gd.games game page earn the creator GDevelop credits per play; current official monetization docs do not publish a revenue-share percentage (GDevelop's July 2024 announcement said 60% to the creator / 40% to GDevelop at rollout, not restated in the current docs, so treat the percentage as unconfirmed for 2026) | _unknown_ | None required: no ad SDK to integrate; GDevelop shows ads on the game page and the creator can turn ad revenue sharing off in the game dashboard (Marketing & Ads tab) | Cash out earnings from the games dashboard once the balance reaches USD 60, or exchange earnings for GDevelop credits with no minimum; current docs do not state the cash-out payment method (the 2024 announcement said PayPal initially) | 2026-12-31 |
+| [GameFlare](https://distribution.gameflare.com/developers/) | 85% to the developer for ads on GameFlare's own sites; on publisher sites 50% developer / 35% publisher / 15% GameFlare (official developer page) | _unknown_ | Optional SDK (sitelock); non-exclusive distribution | Monthly, from EUR 50, via PayPal or Wise; bank transfer for European companies | 2027-01-01 |
+| [GameBooth](https://gamebooth.online/developers/) | 50% ad revenue share (official developer page) | Zip up to 20 MB with index.html at root, relative paths only | Required: bundle the GameBooth SDK to call interstitial/rewarded ads; no own ads, no external network requests | Monthly via PayPal or Wise once balance exceeds USD 50 | 2027-01-01 |
+| [Spielcade](https://spielcade.com/developers) | Up to 70% ad revenue share (official developer page) | _unknown_ | Required: include the Spielcade SDK script | Net-30 monthly from USD 50 via Stripe, PayPal or bank transfer | 2027-01-01 |
+| [PlayMesa](https://www.playmesa.com/en/for-developers) | No ads and ad-bearing games are not accepted; player donations split 80% creator / 20% platform, possibly after transaction fees (official developer page) | Under 100 MB and 1000 files | Optional Mesa SDK (leaderboards, saves) | Monthly from USD 25 via Wise | 2027-01-01 |
 
 ### Playgama
 
@@ -754,6 +758,64 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
   - developerUrl, adsAndRevenueShare, payout, sdk — https://wiki.gdevelop.io/gdevelop5/monetization/
   - submission, notes — https://wiki.gdevelop.io/gdevelop5/publishing/web/
   - adsAndRevenueShare announced 60% in 2024, payout PayPal initially — https://forum.gdevelop.io/t/gd-games-ads-and-revenue-sharing/59398
+
+### GameFlare
+
+- **Developer entry:** [https://distribution.gameflare.com/developers/](https://distribution.gameflare.com/developers/)
+- **Size limit:** _unknown_
+- **SDK:** Optional SDK (sitelock); non-exclusive distribution
+- **Ads & revenue share:** 85% to the developer for ads on GameFlare's own sites; on publisher sites 50% developer / 35% publisher / 15% GameFlare (official developer page)
+- **Saves:** _unknown_
+- **Submission:** Submit via the official developer/distribution page; non-exclusive
+- **Payout:** Monthly, from EUR 50, via PayPal or Wise; bank transfer for European companies
+- **Best for:** _unknown_
+- **Notes:** Size limit and save support not published on the official developer page (null).
+- **Verified:** 2027-01-01
+- **Sources:**
+  - adsAndRevenueShare, payout, sdk, submission — https://distribution.gameflare.com/developers/
+
+### GameBooth
+
+- **Developer entry:** [https://gamebooth.online/developers/](https://gamebooth.online/developers/)
+- **Size limit:** Zip up to 20 MB with index.html at root, relative paths only
+- **SDK:** Required: bundle the GameBooth SDK to call interstitial/rewarded ads; no own ads, no external network requests
+- **Ads & revenue share:** 50% ad revenue share (official developer page)
+- **Saves:** localStorage, wrapped in try/catch
+- **Submission:** Submit zip via developer page; review usually within 7 days; prefers simple 2D portrait short-session games; no heavy 3D, server multiplayer, gambling or adult content
+- **Payout:** Monthly via PayPal or Wise once balance exceeds USD 50
+- **Best for:** Simple 2D portrait short-session games
+- **Verified:** 2027-01-01
+- **Sources:**
+  - adsAndRevenueShare, payout, sdk, sizeLimit, saves, submission, bestFor — https://gamebooth.online/developers/
+
+### Spielcade
+
+- **Developer entry:** [https://spielcade.com/developers](https://spielcade.com/developers)
+- **Size limit:** _unknown_
+- **SDK:** Required: include the Spielcade SDK script
+- **Ads & revenue share:** Up to 70% ad revenue share (official developer page)
+- **Saves:** _unknown_
+- **Submission:** Free account plus API key; submit HTTPS game URL, title and thumbnail; official page claims QA within 24h; non-exclusive
+- **Payout:** Net-30 monthly from USD 50 via Stripe, PayPal or bank transfer
+- **Best for:** _unknown_
+- **Notes:** Official page only recommends an initial bundle under 15 MB, no hard size limit published (null). Player/creator counts on the page are official marketing claims, not independently verified.
+- **Verified:** 2027-01-01
+- **Sources:**
+  - adsAndRevenueShare, payout, sdk, submission, notes — https://spielcade.com/developers
+
+### PlayMesa
+
+- **Developer entry:** [https://www.playmesa.com/en/for-developers](https://www.playmesa.com/en/for-developers)
+- **Size limit:** Under 100 MB and 1000 files
+- **SDK:** Optional Mesa SDK (leaderboards, saves)
+- **Ads & revenue share:** No ads and ad-bearing games are not accepted; player donations split 80% creator / 20% platform, possibly after transaction fees (official developer page)
+- **Saves:** Via optional Mesa SDK
+- **Submission:** Register, then submit a GitHub link or zip; manual review for educational value, usually a few days
+- **Payout:** Monthly from USD 25 via Wise
+- **Best for:** Educational games
+- **Verified:** 2027-01-01
+- **Sources:**
+  - adsAndRevenueShare, payout, sdk, sizeLimit, saves, submission, bestFor — https://www.playmesa.com/en/for-developers
 
 <!-- portals:end -->
 
