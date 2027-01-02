@@ -55,6 +55,7 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 | [GameBooth](https://gamebooth.online/developers/) | 50% ad revenue share (official developer page) | Zip up to 20 MB with index.html at root, relative paths only | Required: bundle the GameBooth SDK to call interstitial/rewarded ads; no own ads, no external network requests | Monthly via PayPal or Wise once balance exceeds USD 50 | 2027-01-01 |
 | [Spielcade](https://spielcade.com/developers) | Up to 70% ad revenue share (official developer page) | _unknown_ | Required: include the Spielcade SDK script | Net-30 monthly from USD 50 via Stripe, PayPal or bank transfer | 2027-01-01 |
 | [PlayMesa](https://www.playmesa.com/en/for-developers) | No ads and ad-bearing games are not accepted; player donations split 80% creator / 20% platform, possibly after transaction fees (official developer page) | Under 100 MB and 1000 files | Optional Mesa SDK (leaderboards, saves) | Monthly from USD 25 via Wise | 2027-01-01 |
+| [Rocket Sloth Launch](https://rocketsloth.ai/launch/submit) | _unknown_ | _unknown_ | None required: listing links to the developer's public HTTPS URL, no SDK step | _unknown_ | 2027-01-02 |
 
 ### Playgama
 
@@ -816,6 +817,22 @@ This is not a link dump. The dataset lives in [`data/portals.json`](data/portals
 - **Verified:** 2027-01-01
 - **Sources:**
   - adsAndRevenueShare, payout, sdk, sizeLimit, saves, submission, bestFor — https://www.playmesa.com/en/for-developers
+
+### Rocket Sloth Launch
+
+- **Developer entry:** [https://rocketsloth.ai/launch/submit](https://rocketsloth.ai/launch/submit)
+- **Size limit:** _unknown_
+- **SDK:** None required: listing links to the developer's public HTTPS URL, no SDK step
+- **Ads & revenue share:** _unknown_
+- **Saves:** _unknown_
+- **Submission:** Free web form at rocketsloth.ai/launch/submit with a public HTTPS URL; every submission gets an automated review, approved listings get a profile page in the directory; non-exclusive
+- **Payout:** _unknown_
+- **Best for:** AI/vibe-coded browser games wanting a free directory listing that links out to their own hosted URL
+- **Notes:** Directory for apps, games and tools built with AI coding agents; games category page links out via Visit links. No revenue-share, payout or saves terms found on the listing pages at verification (unknown). Traffic scale not published (unknown).
+- **Verified:** 2027-01-02
+- **Sources:**
+  - developerUrl, submission (free listing, automated review, profile page), sdk (none, public HTTPS URL), sizeLimit unknown (5 MB cap is for the optional screenshot, not the game) — https://rocketsloth.ai/launch/submit
+  - games category and outbound Visit links, bestFor (AI-built games category) — https://rocketsloth.ai/launch/c/games
 
 <!-- portals:end -->
 
